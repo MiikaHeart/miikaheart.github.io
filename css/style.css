@@ -165,3 +165,85 @@ h1 em { color: var(--mauve); font-weight: 400; }
   height: 100%;
   object-fit: cover;
 }
+
+
+.artwork-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(24, 21, 23, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.artwork-viewer.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.viewer-content {
+  text-align: center;
+  max-width: 90vw;
+  max-height: 85vh;
+}
+
+.viewer-image {
+  max-width: 100%;
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.viewer-caption {
+  color: #f5eeee;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  margin-top: 18px;
+}
+
+.artwork-viewer button {
+  position: absolute;
+  background: none;
+  border: none;
+  color: #f5eeee;
+  cursor: pointer;
+  font-size: 32px;
+  padding: 12px;
+}
+
+.viewer-close {
+  top: 20px;
+  right: 30px;
+}
+
+.viewer-prev {
+  left: 25px;
+}
+
+.viewer-next {
+  right: 25px;
+}
+
+body.viewer-active {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .artwork-viewer {
+    padding: 20px;
+  }
+
+  .viewer-prev {
+    left: 0;
+  }
+
+  .viewer-next {
+    right: 0;
+  }
+}
