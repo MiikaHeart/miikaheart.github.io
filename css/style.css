@@ -60,7 +60,7 @@ h1 em { color: var(--mauve); font-weight: 400; }
 .portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 65px 34px; align-items: start; }
 .art-card { display: block; min-width: 0; }
 .art-image { position: relative; overflow: hidden; aspect-ratio: 4 / 4.7; background: var(--paper-deep); }
-.image-blossom { background: url("../images/blossom-background.webp") center / cover no-repeat; }
+.image-blossom { background: url("../images/Watercolor-Cherry-Blossoms-Miika-Heart-2.jpg") center / cover no-repeat; }
 .placeholder-two { background: radial-gradient(ellipse at 42% 38%, rgba(192,151,164,.75), transparent 35%), linear-gradient(145deg,#e9dedb,#c9b9b4 60%,#e9e1dc); }
 .placeholder-three { background: radial-gradient(ellipse at 65% 35%, rgba(170,148,162,.65), transparent 34%), linear-gradient(135deg,#d9d4d7,#eee9e5 60%,#c9b9b4); }
 .placeholder-four { background: radial-gradient(ellipse at 40% 55%, rgba(202,167,159,.6), transparent 38%), linear-gradient(145deg,#e6ddd5,#c9c0b9 55%,#f1eae5); }
