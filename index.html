@@ -1,93 +1,475 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111110">
-  <meta name="description" content="Miika Heart — independent artist. Explore selected works and art prints.">
-  <title>Miika Heart — Artist</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miika Heart — Artist</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ivory: #F6F2EE;
+  --pink: #DDBBC4;
+  --mauve: #A98C9C;
+  --dark: #373333;
+  --muted: #827875;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* NAVIGATION */
+
+header {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding: 30px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 15px;
+  letter-spacing: 4px;
+  font-weight: 500;
+}
+
+nav {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+}
+
+nav a, .language {
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.language {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 130px 12%;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 35%,
+      rgba(246,242,238,.12) 65%,
+      rgba(246,242,238,.30)
+    ),
+    url('images/watercolor-cherry-blossoms-miika-heart-2.jpg')
+    center center / cover no-repeat;
+}
+
+.hero-content {
+  width: 43%;
+  text-align: center;
+  animation: fadeIn 1.5s ease both;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(55px, 7vw, 100px);
+  line-height: 1;
+  margin: 15px 0;
+  letter-spacing: -3px;
+}
+
+.hero h1 em {
+  color: var(--mauve);
+  font-weight: 400;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-description {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  color: var(--muted);
+  margin: 30px 0;
+}
+
+.discover {
+  display: inline-block;
+  padding: 13px 25px;
+  border: 1px solid var(--mauve);
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.discover:hover {
+  background: var(--mauve);
+  color: white;
+}
+
+/* INTRODUCTION */
+
+.intro {
+  padding: 130px 20%;
+  text-align: center;
+}
+
+.intro h2,
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 400;
+}
+
+.intro p {
+  max-width: 650px;
+  margin: auto;
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+}
+
+/* PORTFOLIO */
+
+.portfolio {
+  padding: 100px 9%;
+  background: #EEE8E4;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.section-heading p {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--mauve);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.gallery-placeholder {
+  aspect-ratio: 4 / 5;
+  background: #DED4D0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.gallery-item:nth-child(even) {
+  margin-top: 70px;
+}
+
+.gallery-item figcaption {
+  padding: 15px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+}
+
+/* ABOUT */
+
+.about {
+  padding: 130px 15%;
+  text-align: center;
+}
+
+.about h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 55px;
+  font-weight: 400;
+}
+
+.about p {
+  max-width: 600px;
+  margin: auto;
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact {
+  background: #E8DCE0;
+  text-align: center;
+  padding: 110px 20px;
+}
+
+.contact h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 50px;
+  font-weight: 400;
+}
+
+.contact a {
+  color: var(--dark);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--mauve);
+  padding-bottom: 8px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 7%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  header {
+    padding: 22px 6%;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a, .language {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    min-height: 850px;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 7% 100px;
+    background-position: 43% center;
+  }
+
+  .hero-content {
+    width: 100%;
+    padding: 25px;
+    background: rgba(246,242,238,.78);
+  }
+
+  .hero h1 {
+    font-size: 65px;
+  }
+
+  .intro {
+    padding: 90px 9%;
+  }
+
+  .portfolio {
+    padding: 80px 7%;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .gallery-item:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .about {
+    padding: 90px 9%;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="#home" aria-label="Miika Heart home">MIIKA HEART<span>®</span></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#work">Selected work</a>
-      <a href="#about">About</a>
-      <a class="nav-shop" href="https://YOUR-FOURTHWALL-STORE-URL" target="_blank" rel="noreferrer">Shop <span>↗</span></a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-image" role="img" aria-label="Replace with a photograph of your artwork"></div>
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <p class="eyebrow">INDEPENDENT ARTIST · FINLAND</p>
-        <h1>Art that stays<br><em>with you.</em></h1>
-        <p class="hero-copy">A collection of visual works by Miika Heart.</p>
-        <a class="text-link" href="#work">Explore selected work <span>↓</span></a>
-      </div>
-      <div class="hero-index">01 — 03</div>
-    </section>
+<header>
+  <div class="logo">MIIKA HEART</div>
 
-    <section class="intro">
-      <p class="eyebrow">THE WORLD OF MIIKA HEART</p>
-      <p class="intro-copy">A personal collection of images, ideas and moments — created with an eye for atmosphere, detail and feeling.</p>
-    </section>
+  <nav>
+    <a href="#works" data-en="Works" data-fi="Teokset">Works</a>
+    <a href="#about" data-en="About" data-fi="Minusta">About</a>
+    <a href="#contact" data-en="Contact" data-fi="Yhteys">Contact</a>
+    <button class="language" onclick="toggleLanguage()">FI / EN</button>
+  </nav>
+</header>
 
-    <section class="work-section section-wrap" id="work">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">A CLOSER LOOK</p>
-          <h2>Selected <em>works</em></h2>
-        </div>
-        <span class="section-note">A selection of original works</span>
-      </div>
-      <div class="work-grid">
-        <figure class="work-card work-card-tall">
-          <div class="art-image art-one" role="img" aria-label="Artwork image placeholder"></div>
-          <figcaption><span>01</span><span>Artwork title</span></figcaption>
-        </figure>
-        <figure class="work-card">
-          <div class="art-image art-two" role="img" aria-label="Artwork image placeholder"></div>
-          <figcaption><span>02</span><span>Artwork title</span></figcaption>
-        </figure>
-        <figure class="work-card">
-          <div class="art-image art-three" role="img" aria-label="Artwork image placeholder"></div>
-          <figcaption><span>03</span><span>Artwork title</span></figcaption>
-        </figure>
-      </div>
-      <p class="replace-note">These are image placeholders. Replace them with your own artwork files and titles.</p>
-    </section>
+<main>
 
-    <section class="about-section" id="about">
-      <div class="about-image" role="img" aria-label="Replace with an artist portrait or studio photograph"></div>
-      <div class="about-copy">
-        <p class="eyebrow">A LITTLE ABOUT THE ARTIST</p>
-        <h2>Meet<br><em>Miika Heart.</em></h2>
-        <p>This space is for your story: your practice, inspirations and the ideas behind your work. We can shape this text together so it sounds like you.</p>
-        <a class="text-link" href="mailto:YOUR-EMAIL-ADDRESS">Get in touch <span>↗</span></a>
-      </div>
-    </section>
+<section class="hero">
+  <div class="hero-content">
+    <div class="subtitle">ARTIST · FINLAND</div>
+    <h1>Miika<br><em>Heart.</em></h1>
+    <p class="hero-description"
+       data-en="A personal world of art and expression."
+       data-fi="Henkilökohtainen maailma taidetta ja ilmaisua.">
+       A personal world of art and expression.
+    </p>
+    <a href="#works" class="discover"
+       data-en="EXPLORE MY WORK"
+       data-fi="TUTUSTU TEOKSIINI">
+       EXPLORE MY WORK
+    </a>
+  </div>
+</section>
 
-    <section class="shop-section">
-      <p class="eyebrow">TAKE ART HOME</p>
-      <h2>Find a piece<br>for <em>your space.</em></h2>
-      <p>Discover available art prints in the Miika Heart shop.</p>
-      <a class="button-link" href="https://YOUR-FOURTHWALL-STORE-URL" target="_blank" rel="noreferrer">Visit the shop <span>↗</span></a>
-    </section>
-  </main>
+<section class="intro reveal">
+  <div class="subtitle">MIIKA HEART</div>
+  <h2 data-en="Art is a way of seeing."
+      data-fi="Taide on tapa nähdä.">
+      Art is a way of seeing.
+  </h2>
+  <p data-en="Welcome to my creative world. A collection of visual works, inspiration and moments."
+     data-fi="Tervetuloa luovaan maailmaani. Kokoelma visuaalisia teoksia, inspiraatiota ja hetkiä.">
+     Welcome to my creative world. A collection of visual works, inspiration and moments.
+  </p>
+</section>
 
-  <footer class="footer">
-    <a class="wordmark" href="#home">MIIKA HEART<span>®</span></a>
-    <p>© <span id="year"></span> Miika Heart</p>
-    <a href="#home">Back to top ↑</a>
-  </footer>
-  <script src="script.js"></script>
+<section class="portfolio" id="works">
+  <div class="section-heading reveal">
+    <p>THE PORTFOLIO</p>
+    <h2 class="section-title"
+        data-en="Selected works"
+        data-fi="Valikoidut teokset">
+        Selected works
+    </h2>
+  </div>
+
+  <div class="gallery">
+    <figure class="gallery-item reveal">
+      <div class="gallery-placeholder">ARTWORK 01</div>
+      <figcaption>Artwork title</figcaption>
+    </figure>
+
+    <figure class="gallery-item reveal">
+      <div class="gallery-placeholder">ARTWORK 02</div>
+      <figcaption>Artwork title</figcaption>
+    </figure>
+
+    <figure class="gallery-item reveal">
+      <div class="gallery-placeholder">ARTWORK 03</div>
+      <figcaption>Artwork title</figcaption>
+    </figure>
+
+    <figure class="gallery-item reveal">
+      <div class="gallery-placeholder">ARTWORK 04</div>
+      <figcaption>Artwork title</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="about reveal" id="about">
+  <div class="subtitle">THE ARTIST</div>
+  <h2>About Miika</h2>
+  <p data-en="A little introduction to the artist, the creative process and the inspiration behind the work."
+     data-fi="Pieni esittely taiteilijasta, luomisprosessista ja teosten taustalla olevasta inspiraatiosta.">
+     A little introduction to the artist, the creative process and the inspiration behind the work.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="subtitle">GET IN TOUCH</div>
+  <h2 data-en="Let's connect."
+      data-fi="Ollaan yhteydessä.">
+      Let's connect.
+  </h2>
+  <a href="mailto:YOUR-EMAIL">CONTACT MIIKA HEART</a>
+</section>
+
+</main>
+
+<footer>
+  <span>MIIKA HEART © 2026</span>
+  <span>INDEPENDENT ARTIST</span>
+</footer>
+
+<script>
+function toggleLanguage() {
+  const current = document.documentElement.lang;
+  const next = current === "en" ? "fi" : "en";
+
+  document.documentElement.lang = next;
+
+  document.querySelectorAll("[data-en][data-fi]").forEach(el => {
+    el.innerHTML = el.dataset[next];
+  });
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+</script>
+
 </body>
 </html>
