@@ -1,35 +1,60 @@
+
 (() => {
+  /* LANGUAGE SWITCHING */
+
   const languageButton = document.querySelector(".language-switch");
-  const menuButton = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".site-nav");
 
   function setLanguage(language) {
     document.documentElement.lang = language;
+
     document.querySelectorAll("[data-en][data-fi]").forEach((element) => {
       element.innerHTML = element.dataset[language];
     });
+
     if (languageButton) {
-      languageButton.setAttribute("aria-label", language === "en" ? "Switch to Finnish" : "Switch to English");
+      languageButton.setAttribute(
+        "aria-label",
+        language === "en" ? "Switch to Finnish" : "Switch to English"
+      );
     }
-    try { localStorage.setItem("miikaheart-language", language); } catch (error) {}
+
+    try {
+      localStorage.setItem("miikaheart-language", language);
+    } catch (error) {}
   }
 
   let savedLanguage = "en";
-  try { savedLanguage = localStorage.getItem("miikaheart-language") || "en"; } catch (error) {}
-  if (savedLanguage === "fi") setLanguage("fi");
+
+  try {
+    savedLanguage = localStorage.getItem("miikaheart-language") || "en";
+  } catch (error) {}
+
+  if (savedLanguage === "fi") {
+    setLanguage("fi");
+  }
 
   if (languageButton) {
     languageButton.addEventListener("click", () => {
-      setLanguage(document.documentElement.lang === "en" ? "fi" : "en");
+      setLanguage(
+        document.documentElement.lang === "en" ? "fi" : "en"
+      );
     });
   }
+
+
+  /* MOBILE MENU */
+
+  const menuButton = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".site-nav");
 
   if (menuButton && nav) {
     menuButton.addEventListener("click", () => {
       const isOpen = nav.classList.toggle("open");
+
       menuButton.setAttribute("aria-expanded", String(isOpen));
       menuButton.textContent = isOpen ? "Close" : "Menu";
     });
+
     nav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         nav.classList.remove("open");
@@ -39,112 +64,120 @@
     });
   }
 
+
+  /* COPYRIGHT YEAR */
+
   document.querySelectorAll(".year").forEach((element) => {
     element.textContent = new Date().getFullYear();
   });
-})();
 
 
-document.addEventListener("DOMContentLoaded", () => {
+  /* HORIZONTAL ARTWORK GALLERY */
+
+  const gallery = document.querySelector(".artwork-gallery");
+
+  if (!gallery) return;
+
   const artworks = Array.from(
-    document.querySelectorAll(".artwork img")
+    gallery.querySelectorAll(".artwork")
   );
 
-  if (!artworks.length) return;
+  const previousButton = document.querySelector(".gallery-prev");
+  const nextButton = document.querySelector(".gallery-next");
+  const currentDisplay = document.querySelector("#gallery-current");
+  const totalDisplay = document.querySelector("#gallery-total");
 
   let currentIndex = 0;
 
-  // Create the artwork viewer
-  const viewer = document.createElement("div");
-  viewer.className = "artwork-viewer";
-  viewer.setAttribute("aria-hidden", "true");
+  if (totalDisplay) {
+    totalDisplay.textContent = String(artworks.length).padStart(2, "0");
+  }
 
-  viewer.innerHTML = `
-    <button class="viewer-close" aria-label="Close viewer">&times;</button>
-    <button class="viewer-prev" aria-label="Previous artwork">&#10094;</button>
-    <div class="viewer-content">
-      <img class="viewer-image" src="" alt="">
-      <p class="viewer-caption"></p>
-    </div>
-    <button class="viewer-next" aria-label="Next artwork">&#10095;</button>
-  `;
+  function updateCounter() {
+    if (currentDisplay) {
+      currentDisplay.textContent = String(currentIndex + 1).padStart(2, "0");
+    }
+  }
 
-  document.body.appendChild(viewer);
-
-  const viewerImage = viewer.querySelector(".viewer-image");
-  const caption = viewer.querySelector(".viewer-caption");
-  const closeButton = viewer.querySelector(".viewer-close");
-  const prevButton = viewer.querySelector(".viewer-prev");
-  const nextButton = viewer.querySelector(".viewer-next");
-
-  // Display an artwork
-  function showArtwork(index) {
-    currentIndex = (index + artworks.length) % artworks.length;
+  function scrollToArtwork(index) {
+    currentIndex = Math.max(0, Math.min(index, artworks.length - 1));
 
     const artwork = artworks[currentIndex];
 
-    viewerImage.src = artwork.src;
-    viewerImage.alt = artwork.alt;
+    const galleryRect = gallery.getBoundingClientRect();
+    const artworkRect = artwork.getBoundingClientRect();
 
-    caption.textContent =
-      artwork.dataset.title || artwork.alt || "";
+    const targetPosition =
+      gallery.scrollLeft + artworkRect.left - galleryRect.left;
 
-  }
-
-  // Open viewer
-  function openViewer(index) {
-    showArtwork(index);
-    viewer.classList.add("is-open");
-    viewer.setAttribute("aria-hidden", "false");
-    document.body.classList.add("viewer-active");
-    closeButton.focus();
-  }
-
-  // Close viewer
-  function closeViewer() {
-    viewer.classList.remove("is-open");
-    viewer.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("viewer-active");
-  }
-
-  // Artwork click events
-  artworks.forEach((artwork, index) => {
-    artwork.addEventListener("click", () => {
-      openViewer(index);
+    gallery.scrollTo({
+      left: targetPosition,
+      behavior: "smooth"
     });
 
-    artwork.style.cursor = "zoom-in";
+    updateCounter();
+  }
+
+  function findClosestArtwork() {
+    const galleryLeft = gallery.getBoundingClientRect().left;
+
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+
+    artworks.forEach((artwork, index) => {
+      const distance = Math.abs(
+        artwork.getBoundingClientRect().left - galleryLeft
+      );
+
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    currentIndex = closestIndex;
+    updateCounter();
+  }
+
+  if (previousButton) {
+    previousButton.addEventListener("click", () => {
+      scrollToArtwork(currentIndex - 1);
+    });
+  }
+
+  if (nextButton) {
+    nextButton.addEventListener("click", () => {
+      scrollToArtwork(currentIndex + 1);
+    });
+  }
+
+  gallery.addEventListener("scroll", () => {
+    window.requestAnimationFrame(findClosestArtwork);
   });
 
-  // Navigation
-  prevButton.addEventListener("click", () => {
-    showArtwork(currentIndex - 1);
-  });
+  /* Keyboard navigation */
 
-  nextButton.addEventListener("click", () => {
-    showArtwork(currentIndex + 1);
-  });
-
-  closeButton.addEventListener("click", closeViewer);
-
-  // Close when clicking outside the artwork
-  viewer.addEventListener("click", (event) => {
-    if (event.target === viewer) {
-      closeViewer();
-    }
-  });
-
-  // Keyboard navigation
   document.addEventListener("keydown", (event) => {
-    if (!viewer.classList.contains("is-open")) return;
+    const target = event.target;
 
-    if (event.key === "Escape") closeViewer();
-    if (event.key === "ArrowLeft") {
-      showArtwork(currentIndex - 1);
+    if (
+      target instanceof HTMLElement &&
+      target.closest("input, textarea, select, button, a")
+    ) {
+      return;
     }
+
     if (event.key === "ArrowRight") {
-      showArtwork(currentIndex + 1);
+      event.preventDefault();
+      scrollToArtwork(currentIndex + 1);
+    }
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      scrollToArtwork(currentIndex - 1);
     }
   });
-});
 
+  updateCounter();
+
+})();
