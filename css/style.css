@@ -313,4 +313,11 @@ h1 em { color: var(--mauve); font-weight: 400; }
     padding: 16px 7% 20px;
   }
 }
-
+/* Hide portfolio navigation arrows on mobile */
+@media (max-width: 760px) {
+  .gallery-arrow,
+  .gallery-prev,
+  .gallery-next {
+    display: none !important;
+  }
+}
