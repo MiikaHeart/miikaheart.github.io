@@ -133,39 +133,6 @@ h1 em { color: var(--mauve); font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
-.artwork-gallery {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-auto-rows: 45px;
-  gap: 35px;
-}
-
-.artwork-large {
-  grid-column: 1 / 8;
-  grid-row: span 10;
-}
-
-.artwork-small {
-  grid-column: 9 / 13;
-  grid-row: span 6;
-}
-
-.artwork-tall {
-  grid-column: 3 / 8;
-  grid-row: span 11;
-}
-
-.artwork-wide {
-  grid-column: 8 / 13;
-  grid-row: span 7;
-}
-
-.artwork img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 
 .artwork-viewer {
   position: fixed;
