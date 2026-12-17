@@ -274,12 +274,15 @@ h1 em {
   width: 100%;
 }
 
-/* Toolbar */
+
+/* Gallery area */
+
+.portfolio-gallery-section {
+  width: 100%;
+  position: relative;
+}
 
 .gallery-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   margin: 0 8% 20px;
 }
 
@@ -287,54 +290,6 @@ h1 em {
   color: var(--muted);
   font-size: 8px;
   letter-spacing: .18em;
-}
-
-.gallery-controls {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.gallery-count {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: .12em;
-  margin-right: 12px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Black square arrows */
-
-.gallery-arrow {
-  width: 42px;
-  height: 42px;
-
-  display: grid;
-  place-items: center;
-
-  border: none;
-  border-radius: 0;
-
-  background: #171515;
-  color: #fff;
-
-  font-size: 27px;
-  line-height: 1;
-
-  cursor: pointer;
-
-  transition:
-    background .25s ease,
-    opacity .25s ease;
-}
-
-.gallery-arrow:hover:not(:disabled) {
-  background: var(--mauve);
-}
-
-.gallery-arrow:disabled {
-  opacity: .25;
-  cursor: default;
 }
 
 /* Gallery viewport */
@@ -345,6 +300,85 @@ h1 em {
   overflow: hidden;
   position: relative;
 }
+
+/* Arrow overlay */
+
+.gallery-controls {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 54px;
+  height: 58px;
+
+  display: grid;
+  place-items: center;
+
+  border: none;
+  border-radius: 0;
+
+  background: #171515;
+  color: white;
+
+  font-size: 32px;
+  line-height: 1;
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity .3s ease,
+    visibility .3s ease,
+    background .25s ease;
+}
+
+.gallery-next {
+  right: 0;
+}
+
+.gallery-prev {
+  left: 0;
+}
+
+/* Reveal arrows when mouse enters gallery */
+
+.portfolio-gallery-section:hover
+.gallery-arrow:not(:disabled) {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Keyboard accessibility */
+
+.gallery-arrow:focus-visible {
+  opacity: 1;
+  visibility: visible;
+  outline: 2px solid var(--mauve);
+  outline-offset: 3px;
+}
+
+.gallery-arrow:hover {
+  background: var(--mauve);
+}
+
+/* Disabled arrows remain hidden */
+
+.gallery-arrow:disabled {
+  opacity: 0;
+  visibility: hidden;
+  cursor: default;
+}
+
 
 /* Moving gallery track */
 
