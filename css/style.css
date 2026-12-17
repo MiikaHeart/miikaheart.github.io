@@ -135,122 +135,170 @@ h1 em { color: var(--mauve); font-weight: 400; }
 }
 
 
+
 /* =========================================
-   MIIKA HEART — PORTFOLIO GALLERY
-   Irregular layout, natural image proportions
+   MIIKA HEART — HORIZONTAL ARTWORK GALLERY
 ========================================= */
 
+/* Portfolio page layout */
+.portfolio-main {
+  max-width: none;
+  padding: 130px 0 85px;
+}
+
+.portfolio-main .page-heading {
+  padding: 0 8%;
+  margin: 20px auto 55px;
+}
+
+/* Gallery toolbar */
+.gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 8% 18px;
+}
+
+.gallery-hint {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: .18em;
+}
+
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gallery-count {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .12em;
+  margin-right: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-arrow {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease;
+}
+
+.gallery-arrow:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Horizontal scrolling gallery */
 .artwork-gallery {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-rows: auto;
-  grid-auto-flow: row;
-  column-gap: 4vw;
-  row-gap: 90px;
-  align-items: start;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(35px, 4vw, 70px);
   width: 100%;
+  padding: 0 8% 25px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mauve) transparent;
 }
 
 .artwork {
-  display: block;
-  position: relative;
-  min-width: 0;
-  width: 100%;
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: 82%;
   margin: 0;
+  scroll-snap-align: start;
 }
 
 .artwork img {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
-  max-width: 100%;
+  max-width: min(78vw, 900px);
+  max-height: min(62vh, 640px);
   object-fit: contain;
-  vertical-align: middle;
-  transition: transform 0.5s ease;
 }
 
-/* Desktop — individual artwork placement */
-
-.artwork:nth-child(1) {
-  grid-column: 1 / span 7;
-  grid-row: auto;
+/* Artwork information */
+.artwork-info {
+  padding: 17px 1px 0;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
 }
 
-.artwork:nth-child(2) {
-  grid-column: 9 / span 4;
-  grid-row: auto;
-  margin-top: 110px;
-}
-
-.artwork:nth-child(3) {
-  grid-column: 2 / span 5;
-  grid-row: auto;
-  margin-top: 30px;
-}
-
-.artwork:nth-child(4) {
-  grid-column: 8 / span 5;
-  grid-row: auto;
-}
-
-.artwork:nth-child(5) {
-  grid-column: 1 / span 6;
-  grid-row: auto;
-  margin-top: 75px;
-}
-
-.artwork:nth-child(6) {
-  grid-column: 8 / span 4;
-  grid-row: auto;
-  margin-top: 20px;
-}
-
-/* Subtle hover effect */
-
-.artwork:hover img {
-  transform: scale(1.015);
+.artwork-title {
+  margin: 0;
+  color: var(--ink);
+  font: 400 19px/1.4 var(--serif);
 }
 
 /* Mobile gallery */
-
 @media (max-width: 760px) {
+
+  .portfolio-main {
+    padding: 105px 0 60px;
+  }
+
+  .portfolio-main .page-heading {
+    padding: 0 7%;
+    margin: 15px auto 35px;
+  }
+
+  .gallery-toolbar {
+    margin: 0 7% 15px;
+  }
+
+  .gallery-controls {
+    gap: 0;
+  }
+
+  .gallery-count {
+    margin-right: 0;
+  }
+
+  .gallery-arrow {
+    display: none;
+  }
+
   .artwork-gallery {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-auto-rows: auto;
-    column-gap: 16px;
-    row-gap: 55px;
+    width: 100%;
+    gap: 0;
+    padding: 0 0 20px;
   }
 
-  .artwork:nth-child(1) {
-    grid-column: 1 / span 5;
-    margin-top: 0;
+  .artwork {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    scroll-snap-align: start;
   }
 
-  .artwork:nth-child(2) {
-    grid-column: 3 / span 4;
-    margin-top: 0;
+  .artwork img {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    height: auto;
   }
 
-  .artwork:nth-child(3) {
-    grid-column: 1 / span 5;
-    margin-top: 0;
+  .artwork-info {
+    padding: 16px 7% 20px;
   }
 
-  .artwork:nth-child(4) {
-    grid-column: 2 / span 5;
-    margin-top: 0;
-  }
-
-  .artwork:nth-child(5) {
-    grid-column: 1 / span 5;
-    margin-top: 0;
-  }
-
-  .artwork:nth-child(6) {
-    grid-column: 3 / span 4;
-    margin-top: 0;
+  .artwork-title {
+    font-size: 18px;
   }
 }
+
 
 /* Mobile cherry blossom background */
 
