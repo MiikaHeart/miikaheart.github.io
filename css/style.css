@@ -871,7 +871,7 @@ h1 em {
 @media (max-width: 420px) {
 
   .artwork-viewport {
-    width: 90%;
+    width: 100%;
   }
 
   .artwork-gallery {
