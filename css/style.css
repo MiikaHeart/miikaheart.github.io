@@ -317,3 +317,23 @@ h1 em { color: var(--mauve); font-weight: 400; }
     background-repeat: no-repeat;
   }
 }
+.artwork {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .artwork img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+  }
+
+  .artwork-info {
+    padding: 16px 7% 20px;
+  }
+}
