@@ -342,3 +342,15 @@ body.viewer-active {
     margin-top: 0;
   }
 }
+/* Desktop background */
+.home-hero {
+  background-image: url("../images/blossom-desktop.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 760px) {
+  .home-hero {
+    background-image: url("../images/blossom-mobile.webp");
+  }
+}
