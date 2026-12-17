@@ -2,6 +2,55 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   /* =====================================
+   ARTWORK DATA
+===================================== */
+
+const artworks = [
+  {
+    image: "images/can't-go-back.-miika-heart.webp",
+    title: "Can't Go Back",
+    medium: "Watercolor on paper",
+    dimensions: "29,7 x 42 cm",
+    year: "2025",
+  },
+  {
+    image: "images/bond-miika-heart.webp",
+    title: "Bond",
+    medium: "Watercolor on paper",
+    dimensions: "29,7 x 42 cm",
+    year: "2026",
+  }
+    {
+    image: "images/mother-miika-heart.webp",
+    title: "Mother",
+    medium: "Watercolor on paper",
+    dimensions: "29,7 x 42 cm",
+    year: "2025",
+  }
+  {
+    image: "images/new-future-miika-heart.webp",
+    title: "New future",
+    medium: "Watercolor on paper",
+    dimensions: "29,7 x 42 cm",
+    year: "2026",
+  }
+  {
+    image: "images/That's-how-the-light-gets-in-miika-heart.webp",
+    title: "That's how the light gets in",
+    medium: "Watercolor on paper",
+    dimensions: "29,7 x 42 cm",
+    year: "2026",
+  }
+    {
+    image: "images/the-weight-of-it-all-miika-heart.webp",
+    title: "The weight of it all",
+    medium: "Watercolor on paper",
+    dimensions: "24 x 32 cm",
+    year: "2019",
+  }
+];
+
+  /* =====================================
      LANGUAGE SWITCHING
   ===================================== */
 
