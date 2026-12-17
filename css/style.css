@@ -140,142 +140,140 @@ h1 em { color: var(--mauve); font-weight: 400; }
    MIIKA HEART — HORIZONTAL ARTWORK GALLERY
 ========================================= */
 
-/* Portfolio page layout */
-.portfolio-main {
-  max-width: none;
-  padding: 130px 0 85px;
+
+/* =========================================
+   MIIKA HEART — HORIZONTAL PORTFOLIO GALLERY
+========================================= */
+
+.portfolio-showcase {
+  width: 100%;
+  position: relative;
 }
 
-.portfolio-main .page-heading {
-  padding: 0 8%;
-  margin: 20px auto 55px;
-}
+/* Navigation */
 
-/* Gallery toolbar */
-.gallery-toolbar {
+.gallery-navigation {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 8% 18px;
-}
-
-.gallery-hint {
-  color: var(--muted);
-  font-size: 8px;
-  letter-spacing: .18em;
-}
-
-.gallery-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.gallery-count {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: .12em;
-  margin-right: 12px;
-  font-variant-numeric: tabular-nums;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-bottom: 22px;
 }
 
 .gallery-arrow {
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--ink);
-  font-size: 18px;
+  width: 43px;
+  height: 43px;
+  border: none;
+  border-radius: 0;
+  background: #171515;
+  color: #fff;
+  font-size: 27px;
+  line-height: 1;
   cursor: pointer;
-  transition: background .25s ease, color .25s ease;
+  display: grid;
+  place-items: center;
+  transition: background .25s ease, opacity .25s ease;
 }
 
-.gallery-arrow:hover {
-  background: var(--ink);
-  color: var(--paper);
+.gallery-arrow:hover:not(:disabled) {
+  background: #8e7883;
 }
 
-/* Horizontal scrolling gallery */
+.gallery-arrow:disabled {
+  opacity: .25;
+  cursor: default;
+}
+
+/* Horizontal gallery */
+
+.artwork-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
 .artwork-gallery {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: flex-start;
-  gap: clamp(35px, 4vw, 70px);
+  gap: 55px;
   width: 100%;
-  padding: 0 8% 25px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--mauve) transparent;
 }
 
 .artwork {
   flex: 0 0 auto;
   width: max-content;
-  max-width: 82%;
+  max-width: 100%;
+  min-width: 0;
   margin: 0;
-  scroll-snap-align: start;
 }
 
 .artwork img {
   display: block;
   width: auto;
-  height: auto;
-  max-width: min(78vw, 900px);
-  max-height: min(62vh, 640px);
+  height: 480px;
+  max-width: calc(100vw - 18vw);
   object-fit: contain;
+  object-position: left center;
+  cursor: zoom-in;
+  transition: opacity .35s ease;
 }
 
-/* Artwork information */
 .artwork-info {
-  padding: 17px 1px 0;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 18px;
+  padding: 16px 0 0;
 }
 
-.artwork-title {
+.artwork-info h2 {
   margin: 0;
+  font: 400 17px var(--serif);
   color: var(--ink);
-  font: 400 19px/1.4 var(--serif);
 }
 
-/* Mobile gallery — vertical scrolling */
+/* Smooth gallery movement */
+
+.artwork-viewport {
+  scroll-behavior: smooth;
+}
+
+/* Mobile — vertical gallery */
 
 @media (max-width: 760px) {
+
+  .gallery-navigation {
+    display: none;
+  }
+
+  .artwork-viewport {
+    overflow: visible;
+  }
 
   .artwork-gallery {
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
-    width: 100%;
-    min-width: 0;
     gap: 55px;
     overflow: visible;
   }
 
-  .artwork-gallery > .artwork {
-    display: block;
-    flex: 0 0 auto;
+  .artwork {
     width: 100%;
-    min-width: 0;
     max-width: 100%;
-    margin: 0;
+    flex: 0 0 auto;
   }
 
-  .artwork-gallery > .artwork img {
-    display: block;
+  .artwork img {
     width: 100%;
-    max-width: 100%;
     height: auto;
+    max-width: 100%;
     max-height: none;
     object-fit: contain;
   }
 
+  .artwork-info {
+    padding: 14px 0 0;
+  }
 }
-}
+
 /* Mobile cherry blossom background */
 
 @media (max-width: 760px) {
