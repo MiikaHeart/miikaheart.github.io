@@ -354,3 +354,20 @@ body.viewer-active {
     background-image: url("../images/Watercolor-Cherry-Blossoms-Miika-Heart-mobile.webp");
   }
 }
+/* Mobile cherry blossom background */
+
+@media (max-width: 760px) {
+  .home-hero {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(247,245,242,.15),
+        rgba(247,245,242,.35)
+      ),
+      url("../images/Watercolor-Cherry-Blossoms-Miika-Heart-mobile.webp");
+
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+}
