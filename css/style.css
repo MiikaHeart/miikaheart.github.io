@@ -771,9 +771,10 @@ h1 em {
 }
 
   .artwork-viewport {
-    width: 86%;
-    overflow: visible;
-  }
+  width: 100%;
+  margin: 0;
+  overflow: visible;
+}
 
   .artwork-gallery {
     display: flex;
@@ -793,13 +794,14 @@ h1 em {
     flex: 0 0 auto;
   }
 
-  .artwork img {
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    max-height: none;
-    object-fit: contain;
-  }
+.artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
 
   .artwork-info {
     padding: 14px 1px 17px;
