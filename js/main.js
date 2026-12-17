@@ -2,53 +2,122 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   /* =====================================
-   ARTWORK DATA
-===================================== */
+     ARTWORK DATA
+     Add or edit paintings here.
+  ===================================== */
 
-const artworks = [
-  {
-    image: "images/can't-go-back.-miika-heart.webp",
-    title: "Can't Go Back",
-    medium: "Watercolor on paper",
-    dimensions: "29,7 x 42 cm",
-    year: "2025",
-  },
-  {
-    image: "images/bond-miika-heart.webp",
-    title: "Bond",
-    medium: "Watercolor on paper",
-    dimensions: "29,7 x 42 cm",
-    year: "2026",
-  }
+  const artworks = [
     {
-    image: "images/mother-miika-heart.webp",
-    title: "Mother",
-    medium: "Watercolor on paper",
-    dimensions: "29,7 x 42 cm",
-    year: "2025",
-  }
-  {
-    image: "images/new-future-miika-heart.webp",
-    title: "New future",
-    medium: "Watercolor on paper",
-    dimensions: "29,7 x 42 cm",
-    year: "2026",
-  }
-  {
-    image: "images/That's-how-the-light-gets-in-miika-heart.webp",
-    title: "That's how the light gets in",
-    medium: "Watercolor on paper",
-    dimensions: "29,7 x 42 cm",
-    year: "2026",
-  }
+      image: "images/can't-go-back.-miika-heart.webp",
+      title: "Can't Go Back",
+      medium: "Watercolor on paper",
+      dimensions: "29,7 × 42 cm",
+      year: "2025"
+    },
     {
-    image: "images/the-weight-of-it-all-miika-heart.webp",
-    title: "The weight of it all",
-    medium: "Watercolor on paper",
-    dimensions: "24 x 32 cm",
-    year: "2019",
+      image: "images/bond-miika-heart.webp",
+      title: "Bond",
+      medium: "Watercolor on paper",
+      dimensions: "29,7 × 42 cm",
+      year: "2026"
+    },
+    {
+      image: "images/mother-miika-heart.webp",
+      title: "Mother",
+      medium: "Watercolor on paper",
+      dimensions: "29,7 × 42 cm",
+      year: "2025"
+    },
+    {
+      image: "images/new-future-miika-heart.webp",
+      title: "New Future",
+      medium: "Watercolor on paper",
+      dimensions: "29,7 × 42 cm",
+      year: "2026"
+    },
+    {
+      image: "images/That's-how-the-light-gets-in-miika-heart.webp",
+      title: "That's How the Light Gets In",
+      medium: "Watercolor on paper",
+      dimensions: "29,7 × 42 cm",
+      year: "2026"
+    },
+    {
+      image: "images/the-weight-of-it-all-miika-heart.webp",
+      title: "The Weight of It All",
+      medium: "Watercolor on paper",
+      dimensions: "24 × 32 cm",
+      year: "2019"
+    }
+  ];
+
+
+  /* =====================================
+     GENERATE THE ARTWORK GALLERY
+  ===================================== */
+
+  const gallery = document.querySelector(".artwork-gallery");
+
+  if (gallery) {
+
+    gallery.replaceChildren();
+
+    artworks.forEach((artwork, index) => {
+
+      const figure = document.createElement("figure");
+      figure.className = "artwork";
+
+      const image = document.createElement("img");
+      image.src = artwork.image;
+      image.alt = artwork.title;
+      image.loading = index === 0 ? "eager" : "lazy";
+      image.decoding = "async";
+
+      if (index === 0) {
+        image.fetchPriority = "high";
+      }
+
+      const caption = document.createElement("figcaption");
+      caption.className = "artwork-info";
+
+      const title = document.createElement("h2");
+      title.className = "artwork-title";
+      title.textContent = artwork.title;
+
+      caption.appendChild(title);
+
+      if (artwork.medium) {
+        const medium = document.createElement("p");
+        medium.className = "artwork-medium";
+        medium.textContent = artwork.medium;
+        caption.appendChild(medium);
+      }
+
+      const details = [];
+
+      if (artwork.dimensions) {
+        details.push(artwork.dimensions);
+      }
+
+      if (artwork.year) {
+        details.push(artwork.year);
+      }
+
+      if (details.length) {
+        const meta = document.createElement("p");
+        meta.className = "artwork-meta";
+        meta.textContent = details.join(" · ");
+        caption.appendChild(meta);
+      }
+
+      figure.appendChild(image);
+      figure.appendChild(caption);
+      gallery.appendChild(figure);
+
+    });
+
   }
-];
+
 
   /* =====================================
      LANGUAGE SWITCHING
@@ -111,6 +180,7 @@ const artworks = [
 
       menuButton.setAttribute("aria-expanded", String(isOpen));
       menuButton.textContent = isOpen ? "Close" : "Menu";
+
     });
 
     nav.querySelectorAll("a").forEach(link => {
@@ -121,7 +191,9 @@ const artworks = [
 
         menuButton.setAttribute("aria-expanded", "false");
         menuButton.textContent = "Menu";
+
       });
+
     });
   }
 
@@ -136,33 +208,26 @@ const artworks = [
 
 
   /* =====================================
-     PORTFOLIO GALLERY
+     PORTFOLIO GALLERY NAVIGATION
   ===================================== */
 
   const viewport = document.querySelector(".artwork-viewport");
-  const gallery = document.querySelector(".artwork-gallery");
-
-  if (!viewport || !gallery) return;
-
-  const artworks = Array.from(
-    gallery.querySelectorAll(".artwork")
-  );
-
   const previousButton = document.querySelector(".gallery-prev");
   const nextButton = document.querySelector(".gallery-next");
 
-  const currentDisplay = document.querySelector("#gallery-current");
-  const totalDisplay = document.querySelector("#gallery-total");
-
-  if (!artworks.length || !previousButton || !nextButton) return;
-
-  let currentIndex = 0;
-
-  if (totalDisplay) {
-    totalDisplay.textContent =
-      String(artworks.length).padStart(2, "0");
+  if (!gallery || !viewport || !previousButton || !nextButton) {
+    return;
   }
 
+  const artworkItems = Array.from(
+    gallery.querySelectorAll(".artwork")
+  );
+
+  if (!artworkItems.length) {
+    return;
+  }
+
+  let currentIndex = 0;
 
   function updateGallery() {
 
@@ -173,9 +238,8 @@ const artworks = [
       return;
     }
 
-    const artwork = artworks[currentIndex];
-
-    const offset = artwork.offsetLeft;
+    const currentArtwork = artworkItems[currentIndex];
+    const offset = currentArtwork.offsetLeft;
 
     gallery.style.transform =
       `translate3d(${-offset}px, 0, 0)`;
@@ -185,12 +249,10 @@ const artworks = [
   function updateControls() {
 
     previousButton.disabled = currentIndex === 0;
-    nextButton.disabled = currentIndex === artworks.length - 1;
 
-    if (currentDisplay) {
-      currentDisplay.textContent =
-        String(currentIndex + 1).padStart(2, "0");
-    }
+    nextButton.disabled =
+      currentIndex === artworkItems.length - 1;
+
   }
 
 
@@ -202,18 +264,18 @@ const artworks = [
 
     currentIndex = Math.max(
       0,
-      Math.min(index, artworks.length - 1)
+      Math.min(index, artworkItems.length - 1)
     );
 
     updateGallery();
     updateControls();
+
   }
 
 
   previousButton.addEventListener("click", () => {
     goToArtwork(currentIndex - 1);
   });
-
 
   nextButton.addEventListener("click", () => {
     goToArtwork(currentIndex + 1);
@@ -224,7 +286,9 @@ const artworks = [
 
   document.addEventListener("keydown", event => {
 
-    if (window.matchMedia("(max-width: 760px)").matches) return;
+    if (window.matchMedia("(max-width: 760px)").matches) {
+      return;
+    }
 
     const target = event.target;
 
@@ -242,14 +306,13 @@ const artworks = [
     if (event.key === "ArrowLeft") {
       goToArtwork(currentIndex - 1);
     }
+
   });
 
 
   /* Recalculate position when screen size changes */
 
-  window.addEventListener("resize", () => {
-    updateGallery();
-  });
+  window.addEventListener("resize", updateGallery);
 
 
   /* Wait for images before positioning the gallery */
@@ -259,18 +322,20 @@ const artworks = [
   Promise.all(
     images.map(image => {
 
-      if (image.complete) return Promise.resolve();
+      if (image.complete) {
+        return Promise.resolve();
+      }
 
       return new Promise(resolve => {
         image.addEventListener("load", resolve, { once: true });
         image.addEventListener("error", resolve, { once: true });
       });
+
     })
   ).then(() => {
     updateGallery();
     updateControls();
   });
-
 
   updateControls();
 
