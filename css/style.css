@@ -898,3 +898,34 @@ h1 em {
     transition-duration: .01ms !important;
   }
 }
+/* AUTOMATIC ARTWORK INFORMATION */
+
+.artwork-info {
+  padding: 17px 1px 22px;
+  text-align: left;
+}
+
+.artwork-title {
+  margin: 0 0 7px;
+  color: var(--ink);
+  font: 400 20px/1.4 var(--serif);
+}
+
+.artwork-medium {
+  margin: 0 0 5px;
+  color: var(--muted);
+  font: 400 11px/1.6 var(--sans);
+}
+
+.artwork-meta {
+  margin: 0;
+  color: #9a8f8b;
+  font: 400 10px/1.6 var(--sans);
+  letter-spacing: .04em;
+}
+
+@media screen and (max-width: 760px) {
+  .artwork-info {
+    padding: 17px 9% 22px !important;
+  }
+}
