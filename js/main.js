@@ -181,3 +181,61 @@
   updateCounter();
 
 })();
+
+/* =========================================
+   PORTFOLIO — ONE-ARTWORK-AT-A-TIME NAVIGATION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const viewport = document.querySelector(".artwork-viewport");
+  const gallery = document.querySelector(".artwork-gallery");
+  const artworks = Array.from(
+    document.querySelectorAll(".artwork-gallery .artwork")
+  );
+
+  const previousButton = document.querySelector(".gallery-previous");
+  const nextButton = document.querySelector(".gallery-next");
+
+  if (!viewport || !gallery || !artworks.length ||
+      !previousButton || !nextButton) return;
+
+  let currentIndex = 0;
+
+  function updateGallery(index) {
+    currentIndex = Math.max(0, Math.min(index, artworks.length - 1));
+
+    const target = artworks[currentIndex];
+
+    viewport.scrollTo({
+      left: target.offsetLeft - gallery.offsetLeft,
+      behavior: "smooth"
+    });
+
+    previousButton.disabled = currentIndex === 0;
+    nextButton.disabled = currentIndex === artworks.length - 1;
+  }
+
+  previousButton.addEventListener("click", () => {
+    updateGallery(currentIndex - 1);
+  });
+
+  nextButton.addEventListener("click", () => {
+    updateGallery(currentIndex + 1);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (window.innerWidth <= 760) return;
+
+    if (document.querySelector(".artwork-viewer.is-open")) return;
+
+    if (event.key === "ArrowRight") {
+      updateGallery(currentIndex + 1);
+    }
+
+    if (event.key === "ArrowLeft") {
+      updateGallery(currentIndex - 1);
+    }
+  });
+
+  updateGallery(0);
+});
