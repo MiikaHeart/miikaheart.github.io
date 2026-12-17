@@ -242,64 +242,39 @@ h1 em { color: var(--mauve); font-weight: 400; }
   font: 400 19px/1.4 var(--serif);
 }
 
-/* Mobile gallery */
+/* Mobile gallery — vertical scrolling */
+
 @media (max-width: 760px) {
 
-  .portfolio-main {
-    padding: 105px 0 60px;
-  }
-
-  .portfolio-main .page-heading {
-    padding: 0 7%;
-    margin: 15px auto 35px;
-  }
-
-  .gallery-toolbar {
-    margin: 0 7% 15px;
-  }
-
-  .gallery-controls {
-    gap: 0;
-  }
-
-  .gallery-count {
-    margin-right: 0;
-  }
-
-  .gallery-arrow {
-    display: none;
-  }
-
   .artwork-gallery {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
     width: 100%;
-    gap: 0;
-    padding: 0 0 20px;
+    min-width: 0;
+    gap: 55px;
+    overflow: visible;
   }
 
-  .artwork {
-    flex: 0 0 100%;
+  .artwork-gallery > .artwork {
+    display: block;
+    flex: 0 0 auto;
     width: 100%;
+    min-width: 0;
     max-width: 100%;
-    scroll-snap-align: start;
+    margin: 0;
   }
 
-  .artwork img {
+  .artwork-gallery > .artwork img {
+    display: block;
     width: 100%;
     max-width: 100%;
-    max-height: none;
     height: auto;
+    max-height: none;
+    object-fit: contain;
   }
 
-  .artwork-info {
-    padding: 16px 7% 20px;
-  }
-
-  .artwork-title {
-    font-size: 18px;
-  }
 }
-
-
 /* Mobile cherry blossom background */
 
 @media (max-width: 760px) {
