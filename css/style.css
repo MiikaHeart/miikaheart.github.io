@@ -1,4 +1,8 @@
-/* MIIKA HEART — shared visual identity */
+
+/* =========================================
+   MIIKA HEART — SHARED DESIGN
+========================================= */
+
 :root {
   --paper: #f7f5f2;
   --paper-deep: #eee9e5;
@@ -7,175 +11,325 @@
   --ink: #383333;
   --muted: #817875;
   --line: rgba(56, 51, 51, .17);
+
   --serif: "Playfair Display", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
+
 .site-header {
-  position: fixed; z-index: 20; inset: 0 0 auto; height: 82px;
-  padding: 0 6.5%; display: grid; grid-template-columns: 1fr auto 1fr;
-  align-items: center; background: rgba(247,245,242,.92);
-  border-bottom: 1px solid var(--line); backdrop-filter: blur(12px);
-}
-.home-page .site-header { background: rgba(247,245,242,.70); }
-.wordmark { font-size: 12px; font-weight: 600; letter-spacing: .25em; white-space: nowrap; }
-.wordmark span { font-size: 8px; vertical-align: top; margin-left: 3px; }
-.site-nav { display: flex; align-items: center; gap: clamp(18px,3vw,42px); }
-.site-nav a, .language-switch, .menu-toggle {
-  border: 0; background: none; color: var(--ink); cursor: pointer;
-  font: 500 9px var(--sans); letter-spacing: .17em; text-transform: uppercase;
-}
-.site-nav a { padding: 10px 0; position: relative; }
-.site-nav a::after { content: ""; position: absolute; bottom: 3px; left: 0; width: 0; height: 1px; background: var(--mauve); transition: width .25s ease; }
-.site-nav a:hover::after, .site-nav a.active::after { width: 100%; }
-.language-switch { justify-self: end; padding: 10px 0 10px 12px; }
-.language-switch span { color: #b7aaa8; margin: 0 5px; }
-.menu-toggle { display: none; }
-.home-hero {
-  min-height: 100svh; height: 100svh; min-height: 650px; position: relative;
-  display: flex; align-items: center; justify-content: flex-end;
-  padding: 120px 10% 85px;
-  background-color: #f5f3f1;
-  background-image: linear-gradient(90deg, transparent 38%, rgba(247,245,242,.10) 59%, rgba(247,245,242,.60) 100%), url("../images/Watercolor-Cherry-Blossoms-Miika-Heart-desktop.webp");
-  background-position: center center; background-size: cover; background-repeat: no-repeat;
-}
-.home-copy { width: min(440px, 42%); text-align: center; animation: appear 1.2s ease both; }
-.eyebrow { color: var(--mauve); font-size: 9px; font-weight: 600; letter-spacing: .23em; line-height: 1.7; }
-.home-copy h1, .page-heading h1, .about-copy h1, .contact-panel h1, .artwork-detail-caption h1 {
-  font: 400 clamp(58px, 7vw, 100px)/.98 var(--serif); letter-spacing: -.055em; margin: 24px 0;
-}
-h1 em { color: var(--mauve); font-weight: 400; }
-.home-intro { color: var(--muted); font: 17px/1.6 var(--serif); margin: 25px auto 34px; }
-.text-link { display: inline-flex; gap: 25px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--mauve); font-size: 9px; letter-spacing: .18em; transition: gap .25s ease; }
-.text-link:hover { gap: 34px; }
-.home-caption { position: absolute; bottom: 27px; left: 6.5%; right: 6.5%; display: flex; justify-content: space-between; color: #6f6664; font-size: 8px; letter-spacing: .2em; }
-.page-main { max-width: 1440px; margin: 0 auto; padding: 150px 8% 100px; min-height: calc(100vh - 100px); }
-.page-heading { text-align: center; margin: 25px auto 70px; }
-.page-heading h1 { font-size: clamp(55px, 7vw, 86px); margin: 17px 0; }
-.heading-note { color: var(--muted); font: 16px var(--serif); }
-.portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 65px 34px; align-items: start; }
-.art-card { display: block; min-width: 0; }
-.art-image { position: relative; overflow: hidden; aspect-ratio: 4 / 4.7; background: var(--paper-deep); }
-.image-blossom { background: url("../images/Watercolor-Cherry-Blossoms-Miika-Heart.jpg") center / cover no-repeat; }
-.placeholder-two { background: radial-gradient(ellipse at 42% 38%, rgba(192,151,164,.75), transparent 35%), linear-gradient(145deg,#e9dedb,#c9b9b4 60%,#e9e1dc); }
-.placeholder-three { background: radial-gradient(ellipse at 65% 35%, rgba(170,148,162,.65), transparent 34%), linear-gradient(135deg,#d9d4d7,#eee9e5 60%,#c9b9b4); }
-.placeholder-four { background: radial-gradient(ellipse at 40% 55%, rgba(202,167,159,.6), transparent 38%), linear-gradient(145deg,#e6ddd5,#c9c0b9 55%,#f1eae5); }
-.image-label { position: absolute; inset: auto 0 0; padding: 17px; color: white; font-size: 8px; letter-spacing: .18em; background: linear-gradient(transparent,rgba(40,34,35,.42)); opacity: 0; transition: opacity .3s ease; }
-.art-card:hover .image-label { opacity: 1; }
-.art-image { transition: filter .35s ease; }
-.art-card:hover .art-image { filter: saturate(.88); }
-.art-meta { display: flex; justify-content: space-between; padding: 14px 1px; border-bottom: 1px solid var(--line); color: #665d5b; font: 16px var(--serif); }
-.art-meta span:last-child { color: var(--muted); font: 9px var(--sans); letter-spacing: .12em; align-self: center; }
-.site-footer { min-height: 100px; border-top: 1px solid var(--line); padding: 25px 6.5%; display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--muted); font-size: 8px; letter-spacing: .15em; }
-.site-footer a:last-child { transition: color .2s; }
-.site-footer a:last-child:hover { color: var(--mauve); }
-.about-layout { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(45px,8vw,115px); max-width: 1100px; margin: 20px auto; }
-.about-art { min-height: 570px; background: var(--paper-deep); }
-.about-art img { width: 100%; height: 570px; display: block; object-fit: cover; }
-.about-copy { padding: 30px 0; max-width: 470px; }
-.about-copy h1 { font-size: clamp(62px,7vw,90px); }
-.about-copy > p:not(.eyebrow) { color: var(--muted); font-size: 14px; line-height: 2; margin: 30px 0; }
-.about-copy .about-note { font: italic 15px var(--serif); color: var(--mauve); }
-.about-copy .text-link { margin-top: 16px; }
-.contact-page { display: grid; place-items: center; }
-.contact-panel { max-width: 720px; text-align: center; padding: 35px 0 70px; }
-.contact-panel h1 { font-size: clamp(55px,7vw,88px); }
-.contact-panel > p:not(.eyebrow) { max-width: 480px; margin: 25px auto; color: var(--muted); font: 16px/1.8 var(--serif); }
-.contact-email { display: inline-block; margin: 20px 0; padding-bottom: 9px; border-bottom: 1px solid var(--mauve); font-size: 11px; letter-spacing: .13em; }
-.contact-panel .social-placeholder { font: 11px var(--sans); color: #9a8d89; }
-.artwork-page { max-width: 1180px; }
-.breadcrumbs { display: flex; gap: 12px; align-items: center; margin: 0 0 28px; color: var(--muted); font-size: 9px; letter-spacing: .16em; }
-.breadcrumbs a:hover { color: var(--mauve); }
-.artwork-detail-visual { background: var(--paper-deep); display: grid; place-items: center; min-height: 350px; }
-.artwork-detail-visual img { display: block; width: 100%; max-height: 780px; object-fit: contain; }
-.detail-placeholder { width: 100%; min-height: 560px; display: grid; place-items: center; color: #857875; font-size: 9px; letter-spacing: .2em; }
-.detail-two { background: radial-gradient(ellipse at 45% 45%,#c9aeb5,transparent 35%),#e9dedb; }
-.detail-three { background: radial-gradient(ellipse at 55% 40%,#c4b5c2,transparent 35%),#e8e3e3; }
-.detail-four { background: radial-gradient(ellipse at 50% 50%,#d1b4a9,transparent 35%),#e9e1dc; }
-.artwork-detail-caption { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding: 35px 0; }
-.artwork-detail-caption h1 { font-size: clamp(38px,5vw,58px); margin: 10px 0; }
-.artwork-detail-caption p:not(.eyebrow) { color: var(--muted); font: 14px/1.7 var(--serif); }
-.artwork-detail-caption .text-link { flex-shrink: 0; margin-bottom: 10px; }
-@keyframes appear { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@media (max-width: 760px) {
-  .site-header { height: 70px; padding: 0 5%; grid-template-columns: 1fr auto auto; gap: 17px; }
-  .wordmark { font-size: 10px; letter-spacing: .19em; }
-  .menu-toggle { display: block; justify-self: end; padding: 10px 0; }
-  .site-nav { display: none; position: absolute; top: 69px; left: 0; right: 0; padding: 22px 6%; background: rgba(247,245,242,.98); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 15px; }
-  .site-nav.open { display: flex; }
-  .language-switch { padding-left: 0; font-size: 8px; }
-  .home-hero { justify-content: center; align-items: flex-end; min-height: 760px; padding: 0 7% 85px; background-position: 43% center; }
-  .home-copy { width: 100%; max-width: 440px; padding: 27px 20px 30px; background: rgba(247,245,242,.82); }
-  .home-copy h1 { font-size: 66px; }
-  .home-caption { left: 7%; right: 7%; bottom: 22px; font-size: 7px; }
-  .page-main { padding: 115px 7% 75px; }
-  .page-heading { margin: 25px auto 45px; }
-  .portfolio-grid { gap: 35px 14px; }
-  .art-meta { font-size: 13px; }
-  .about-layout { grid-template-columns: 1fr; gap: 35px; margin: 0 auto; }
-  .about-art { min-height: 0; }
-  .about-art img { height: auto; max-height: 500px; object-fit: cover; }
-  .about-copy { padding: 10px 0 25px; }
-  .contact-panel { padding: 30px 0 50px; }
-  .artwork-detail-caption { display: block; }
-  .artwork-detail-caption .text-link { margin-top: 20px; }
-  .detail-placeholder { min-height: 370px; }
-  .site-footer { flex-wrap: wrap; justify-content: center; text-align: center; padding: 25px 6%; }
-}
-@media (max-width: 420px) {
-  .portfolio-grid { grid-template-columns: 1fr; gap: 30px; }
-  .art-image { aspect-ratio: 4 / 4.5; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  height: 82px;
+  padding: 0 6.5%;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  background: rgba(247,245,242,.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
 }
 
+.home-page .site-header {
+  background: rgba(247,245,242,.70);
+}
 
+.wordmark {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .25em;
+  white-space: nowrap;
+}
 
-/* =========================================
-   MIIKA HEART — HORIZONTAL ARTWORK GALLERY
-========================================= */
+.wordmark span {
+  font-size: 8px;
+  vertical-align: top;
+  margin-left: 3px;
+}
 
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px,3vw,42px);
+}
 
-/* =========================================
-   MIIKA HEART — HORIZONTAL PORTFOLIO GALLERY
-========================================= */
+.site-nav a,
+.language-switch,
+.menu-toggle {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  font: 500 9px var(--sans);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
 
-.portfolio-showcase {
-  width: 100%;
+.site-nav a {
+  padding: 10px 0;
   position: relative;
 }
 
-/* Navigation */
-
-.gallery-navigation {
-  display: flex;
-  justify-content: flex-end;
-  gap: 7px;
-  margin-bottom: 22px;
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--mauve);
+  transition: width .25s ease;
 }
 
+.site-nav a:hover::after,
+.site-nav a.active::after {
+  width: 100%;
+}
+
+.language-switch {
+  justify-self: end;
+  padding: 10px 0 10px 12px;
+}
+
+.language-switch span {
+  color: #b7aaa8;
+  margin: 0 5px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+
+/* =========================================
+   HOMEPAGE
+========================================= */
+
+.home-hero {
+  min-height: 100svh;
+  height: 100svh;
+  min-height: 650px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  padding: 120px 10% 85px;
+
+  background-color: #f5f3f1;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 38%,
+      rgba(247,245,242,.10) 59%,
+      rgba(247,245,242,.60) 100%
+    ),
+    url("../images/Watercolor-Cherry-Blossoms-Miika-Heart-desktop.webp");
+
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.home-copy {
+  width: min(440px, 42%);
+  text-align: center;
+  animation: appear 1.2s ease both;
+}
+
+.eyebrow {
+  color: var(--mauve);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .23em;
+  line-height: 1.7;
+}
+
+.home-copy h1,
+.page-heading h1,
+.about-copy h1,
+.contact-panel h1,
+.artwork-detail-caption h1 {
+  font: 400 clamp(58px, 7vw, 100px)/.98 var(--serif);
+  letter-spacing: -.055em;
+  margin: 24px 0;
+}
+
+h1 em {
+  color: var(--mauve);
+  font-weight: 400;
+}
+
+.home-intro {
+  color: var(--muted);
+  font: 17px/1.6 var(--serif);
+  margin: 25px auto 34px;
+}
+
+.text-link {
+  display: inline-flex;
+  gap: 25px;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--mauve);
+  font-size: 9px;
+  letter-spacing: .18em;
+  transition: gap .25s ease;
+}
+
+.text-link:hover {
+  gap: 34px;
+}
+
+.home-caption {
+  position: absolute;
+  bottom: 27px;
+  left: 6.5%;
+  right: 6.5%;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: #6f6664;
+  font-size: 8px;
+  letter-spacing: .2em;
+}
+
+
+/* =========================================
+   GENERAL PAGE LAYOUT
+========================================= */
+
+.page-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 150px 8% 100px;
+  min-height: calc(100vh - 100px);
+}
+
+.page-heading {
+  text-align: center;
+  margin: 25px auto 70px;
+}
+
+.page-heading h1 {
+  font-size: clamp(55px, 7vw, 86px);
+  margin: 17px 0;
+}
+
+.heading-note {
+  color: var(--muted);
+  font: 16px var(--serif);
+}
+
+
+/* =========================================
+   PORTFOLIO PAGE
+========================================= */
+
+.portfolio-main {
+  max-width: none;
+  padding: 130px 0 85px;
+}
+
+.portfolio-main .page-heading {
+  padding: 0 8%;
+  margin: 20px auto 55px;
+}
+
+.portfolio-gallery-section {
+  width: 100%;
+}
+
+/* Toolbar */
+
+.gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 8% 20px;
+}
+
+.gallery-hint {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: .18em;
+}
+
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.gallery-count {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .12em;
+  margin-right: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Black square arrows */
+
 .gallery-arrow {
-  width: 43px;
-  height: 43px;
-  border: none;
-  border-radius: 0;
-  background: #171515;
-  color: #fff;
-  font-size: 27px;
-  line-height: 1;
-  cursor: pointer;
+  width: 42px;
+  height: 42px;
+
   display: grid;
   place-items: center;
-  transition: background .25s ease, opacity .25s ease;
+
+  border: none;
+  border-radius: 0;
+
+  background: #171515;
+  color: #fff;
+
+  font-size: 27px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background .25s ease,
+    opacity .25s ease;
 }
 
 .gallery-arrow:hover:not(:disabled) {
-  background: #8e7883;
+  background: var(--mauve);
 }
 
 .gallery-arrow:disabled {
@@ -183,67 +337,407 @@ h1 em { color: var(--mauve); font-weight: 400; }
   cursor: default;
 }
 
-/* Horizontal gallery */
+/* Gallery viewport */
 
 .artwork-viewport {
-  width: 100%;
+  width: 84%;
+  margin: 0 auto;
   overflow: hidden;
   position: relative;
 }
+
+/* Moving gallery track */
 
 .artwork-gallery {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
   align-items: flex-start;
+
+  width: max-content;
   gap: 55px;
-  width: 100%;
+
+  transform: translateX(0);
+  transition: transform .75s cubic-bezier(.22,.61,.36,1);
+
+  will-change: transform;
 }
+
+/* Individual paintings */
 
 .artwork {
   flex: 0 0 auto;
   width: max-content;
-  max-width: 100%;
-  min-width: 0;
+  max-width: 84vw;
   margin: 0;
 }
 
 .artwork img {
   display: block;
+
   width: auto;
   height: 480px;
-  max-width: calc(100vw - 18vw);
+
+  max-width: 84vw;
+
   object-fit: contain;
   object-position: left center;
+
   cursor: zoom-in;
-  transition: opacity .35s ease;
 }
 
 .artwork-info {
-  padding: 16px 0 0;
+  padding: 17px 1px 18px;
+  border-bottom: 1px solid var(--line);
 }
 
-.artwork-info h2 {
+.artwork-title {
   margin: 0;
-  font: 400 17px var(--serif);
   color: var(--ink);
+  font: 400 19px/1.4 var(--serif);
 }
 
-/* Smooth gallery movement */
 
-.artwork-viewport {
-  scroll-behavior: smooth;
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+  min-height: 100px;
+  border-top: 1px solid var(--line);
+  padding: 25px 6.5%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: .15em;
 }
 
-/* Mobile — vertical gallery */
+.site-footer a:last-child {
+  transition: color .2s;
+}
+
+.site-footer a:last-child:hover {
+  color: var(--mauve);
+}
+
+
+/* =========================================
+   ABOUT PAGE
+========================================= */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: clamp(45px,8vw,115px);
+  max-width: 1100px;
+  margin: 20px auto;
+}
+
+.about-art {
+  min-height: 570px;
+  background: var(--paper-deep);
+}
+
+.about-art img {
+  width: 100%;
+  height: 570px;
+  display: block;
+  object-fit: cover;
+}
+
+.about-copy {
+  padding: 30px 0;
+  max-width: 470px;
+}
+
+.about-copy h1 {
+  font-size: clamp(62px,7vw,90px);
+}
+
+.about-copy > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  margin: 30px 0;
+}
+
+.about-copy .about-note {
+  font: italic 15px var(--serif);
+  color: var(--mauve);
+}
+
+.about-copy .text-link {
+  margin-top: 16px;
+}
+
+
+/* =========================================
+   CONTACT PAGE
+========================================= */
+
+.contact-page {
+  display: grid;
+  place-items: center;
+}
+
+.contact-panel {
+  max-width: 720px;
+  text-align: center;
+  padding: 35px 0 70px;
+}
+
+.contact-panel h1 {
+  font-size: clamp(55px,7vw,88px);
+}
+
+.contact-panel > p:not(.eyebrow) {
+  max-width: 480px;
+  margin: 25px auto;
+  color: var(--muted);
+  font: 16px/1.8 var(--serif);
+}
+
+.contact-email {
+  display: inline-block;
+  margin: 20px 0;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--mauve);
+  font-size: 11px;
+  letter-spacing: .13em;
+}
+
+.contact-panel .social-placeholder {
+  font: 11px var(--sans);
+  color: #9a8d89;
+}
+
+
+/* =========================================
+   INDIVIDUAL ARTWORK PAGE
+========================================= */
+
+.artwork-page {
+  max-width: 1180px;
+}
+
+.breadcrumbs {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+
+.breadcrumbs a:hover {
+  color: var(--mauve);
+}
+
+.artwork-detail-visual {
+  background: var(--paper-deep);
+  display: grid;
+  place-items: center;
+  min-height: 350px;
+}
+
+.artwork-detail-visual img {
+  display: block;
+  width: 100%;
+  max-height: 780px;
+  object-fit: contain;
+}
+
+.detail-placeholder {
+  width: 100%;
+  min-height: 560px;
+  display: grid;
+  place-items: center;
+  color: #857875;
+  font-size: 9px;
+  letter-spacing: .2em;
+}
+
+.detail-two {
+  background: radial-gradient(ellipse at 45% 45%,#c9aeb5,transparent 35%),#e9dedb;
+}
+
+.detail-three {
+  background: radial-gradient(ellipse at 55% 40%,#c4b5c2,transparent 35%),#e8e3e3;
+}
+
+.detail-four {
+  background: radial-gradient(ellipse at 50% 50%,#d1b4a9,transparent 35%),#e9e1dc;
+}
+
+.artwork-detail-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  padding: 35px 0;
+}
+
+.artwork-detail-caption h1 {
+  font-size: clamp(38px,5vw,58px);
+  margin: 10px 0;
+}
+
+.artwork-detail-caption p:not(.eyebrow) {
+  color: var(--muted);
+  font: 14px/1.7 var(--serif);
+}
+
+.artwork-detail-caption .text-link {
+  flex-shrink: 0;
+  margin-bottom: 10px;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 760px) {
 
-  .gallery-navigation {
+  /* Header */
+
+  .site-header {
+    height: 70px;
+    padding: 0 5%;
+    grid-template-columns: 1fr auto auto;
+    gap: 17px;
+  }
+
+  .wordmark {
+    font-size: 10px;
+    letter-spacing: .19em;
+  }
+
+  .menu-toggle {
+    display: block;
+    justify-self: end;
+    padding: 10px 0;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 69px;
+    left: 0;
+    right: 0;
+
+    padding: 22px 6%;
+    background: rgba(247,245,242,.98);
+    border-bottom: 1px solid var(--line);
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .language-switch {
+    padding-left: 0;
+    font-size: 8px;
+  }
+
+  /* Homepage */
+
+  .home-hero {
+    justify-content: center;
+    align-items: flex-end;
+    min-height: 760px;
+    padding: 0 7% 85px;
+
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(247,245,242,.15),
+        rgba(247,245,242,.35)
+      ),
+      url("../images/Watercolor-Cherry-Blossoms-Miika-Heart-mobile.webp");
+
+    background-position: 43% center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .home-copy {
+    width: 100%;
+    max-width: 440px;
+    padding: 27px 20px 30px;
+    background: rgba(247,245,242,.82);
+  }
+
+  .home-copy h1 {
+    font-size: 66px;
+  }
+
+  .home-caption {
+    left: 7%;
+    right: 7%;
+    bottom: 22px;
+    font-size: 7px;
+  }
+
+  /* General pages */
+
+  .page-main {
+    padding: 115px 7% 75px;
+  }
+
+  .page-heading {
+    margin: 25px auto 45px;
+  }
+
+  /* Portfolio — vertical scrolling */
+
+  .portfolio-main {
+    padding: 110px 0 65px;
+  }
+
+  .portfolio-main .page-heading {
+    padding: 0 7%;
+    margin: 20px auto 45px;
+  }
+
+  .gallery-toolbar {
+    margin: 0 7% 15px;
+  }
+
+  .gallery-controls {
     display: none;
   }
 
   .artwork-viewport {
+    width: 86%;
     overflow: visible;
   }
 
@@ -251,8 +745,12 @@ h1 em { color: var(--mauve); font-weight: 400; }
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
-    gap: 55px;
-    overflow: visible;
+    width: 100%;
+    gap: 48px;
+
+    transform: none !important;
+    transition: none;
+    will-change: auto;
   }
 
   .artwork {
@@ -270,53 +768,97 @@ h1 em { color: var(--mauve); font-weight: 400; }
   }
 
   .artwork-info {
-    padding: 14px 0 0;
-  }
-}
-
-/* Mobile cherry blossom background */
-
-@media (max-width: 760px) {
-  .home-hero {
-    background-image:
-      linear-gradient(
-        90deg,
-        rgba(247,245,242,.15),
-        rgba(247,245,242,.35)
-      ),
-      url("../images/Watercolor-Cherry-Blossoms-Miika-Heart-mobile.webp");
-
-    background-position: center center;
-    background-size: cover;
-    background-repeat: no-repeat;
-  }
-}
-.artwork {
-    flex: none;
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
+    padding: 14px 1px 17px;
   }
 
-  .artwork img {
-    display: block;
-    width: 100%;
-    max-width: 100%;
+  .artwork-title {
+    font-size: 17px;
+  }
+
+  /* About */
+
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    margin: 0 auto;
+  }
+
+  .about-art {
+    min-height: 0;
+  }
+
+  .about-art img {
     height: auto;
-    max-height: none;
-    object-fit: contain;
+    max-height: 500px;
+    object-fit: cover;
   }
 
-  .artwork-info {
-    padding: 16px 7% 20px;
+  .about-copy {
+    padding: 10px 0 25px;
+  }
+
+  /* Contact */
+
+  .contact-panel {
+    padding: 30px 0 50px;
+  }
+
+  /* Artwork detail */
+
+  .artwork-detail-caption {
+    display: block;
+  }
+
+  .artwork-detail-caption .text-link {
+    margin-top: 20px;
+  }
+
+  .detail-placeholder {
+    min-height: 370px;
+  }
+
+  /* Footer */
+
+  .site-footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    padding: 25px 6%;
   }
 }
 
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+
+  .artwork-viewport {
+    width: 90%;
+  }
+
+  .artwork-gallery {
+    gap: 38px;
+  }
+
+  .home-copy h1 {
+    font-size: 58px;
+  }
 }
-/* Hide image viewer arrows on mobile */
-@media screen and (max-width: 760px) {
-  .artwork-viewer .viewer-prev,
-  .artwork-viewer .viewer-next {
-    display: none !important;
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
