@@ -16,120 +16,167 @@
 </head>
 
 <body>
+
   <header class="site-header">
-    <a class="wordmark" href="index.html">MIIKA HEART<span>®</span></a>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">Menu</button>
+    <a class="wordmark" href="index.html">
+      MIIKA HEART<span>®</span>
+    </a>
+
+    <button class="menu-toggle" type="button"
+            aria-label="Open menu" aria-expanded="false">
+      Menu
+    </button>
 
     <nav class="site-nav" aria-label="Main navigation">
       <a href="index.html" data-en="Home" data-fi="Etusivu">Home</a>
-      <a class="active" href="portfolio.html" data-en="Portfolio" data-fi="Portfolio">Portfolio</a>
-      <a href="about.html" data-en="About" data-fi="Taiteilijasta">About</a>
-      <a href="contact.html" data-en="Contact" data-fi="Yhteys">Contact</a>
+      <a class="active" href="portfolio.html"
+         data-en="Portfolio" data-fi="Portfolio">Portfolio</a>
+      <a href="about.html"
+         data-en="About" data-fi="Taiteilijasta">About</a>
+      <a href="contact.html"
+         data-en="Contact" data-fi="Yhteys">Contact</a>
     </nav>
 
-    <button class="language-switch" type="button" aria-label="Switch language">FI <span>/</span> EN</button>
+    <button class="language-switch" type="button"
+            aria-label="Switch language">
+      FI <span>/</span> EN
+    </button>
   </header>
 
   <main class="page-main portfolio-main">
 
     <section class="page-heading">
-      <p class="eyebrow" data-en="A SELECTION OF WORKS" data-fi="VALIKOIMA TEOKSIA">A SELECTION OF WORKS</p>
-      <h1 data-en="The <em>portfolio.</em>" data-fi="Teos<em>kokoelma.</em>">The <em>portfolio.</em></h1>
-      <p class="heading-note" data-en="A growing collection of visual work." data-fi="Kasvava kokoelma visuaalisia teoksia.">A growing collection of visual work.</p>
+      <p class="eyebrow"
+         data-en="A SELECTION OF WORKS"
+         data-fi="VALIKOIMA TEOKSIA">
+        A SELECTION OF WORKS
+      </p>
+
+      <h1 data-en="The <em>portfolio.</em>"
+          data-fi="Teos<em>kokoelma.</em>">
+        The <em>portfolio.</em>
+      </h1>
+
+      <p class="heading-note"
+         data-en="A growing collection of visual work."
+         data-fi="Kasvava kokoelma visuaalisia teoksia.">
+        A growing collection of visual work.
+      </p>
     </section>
 
-    <div class="gallery-toolbar">
-      <span class="gallery-hint" data-en="SCROLL TO EXPLORE" data-fi="SELAA TEOKSIA">SCROLL TO EXPLORE</span>
+    <section class="portfolio-gallery-section"
+             aria-label="Artwork collection">
 
-      <div class="gallery-controls">
-        <span class="gallery-count" aria-live="polite">
-          <span id="gallery-current">01</span> / <span id="gallery-total">06</span>
+      <div class="gallery-toolbar">
+
+        <span class="gallery-hint"
+              data-en="SELECTED WORKS"
+              data-fi="VALITUT TEOKSET">
+          SELECTED WORKS
         </span>
-        <button class="gallery-arrow gallery-prev" type="button" aria-label="Previous artwork">←</button>
-        <button class="gallery-arrow gallery-next" type="button" aria-label="Next artwork">→</button>
+
+        <div class="gallery-controls">
+
+          <span class="gallery-count" aria-live="polite">
+            <span id="gallery-current">01</span>
+            /
+            <span id="gallery-total">06</span>
+          </span>
+
+          <button class="gallery-arrow gallery-prev"
+                  type="button"
+                  aria-label="Previous artwork"
+                  disabled>
+            &#8249;
+          </button>
+
+          <button class="gallery-arrow gallery-next"
+                  type="button"
+                  aria-label="Next artwork">
+            &#8250;
+          </button>
+
+        </div>
       </div>
-    </div>
 
-    <section class="portfolio-showcase">
+      <div class="artwork-viewport">
 
-  <div class="gallery-navigation">
-    <button class="gallery-arrow gallery-previous"
-            type="button"
-            aria-label="Previous artwork"
-            disabled>
-      &#8249;
-    </button>
+        <div class="artwork-gallery">
 
-    <button class="gallery-arrow gallery-next"
-            type="button"
-            aria-label="Next artwork">
-      &#8250;
-    </button>
-  </div>
+          <figure class="artwork">
+            <img src="images/can't-go-back.-miika-heart.webp"
+                 alt="Can't Go Back"
+                 fetchpriority="high">
+            <figcaption class="artwork-info">
+              <h2 class="artwork-title">Can't Go Back</h2>
+            </figcaption>
+          </figure>
 
-  <div class="artwork-viewport">
-    <div class="artwork-gallery">
+          <figure class="artwork">
+            <img src="images/bond-miika-heart.webp"
+                 alt="Bond" loading="lazy">
+            <figcaption class="artwork-info">
+              <h2 class="artwork-title">Bond</h2>
+            </figcaption>
+          </figure>
 
-      <figure class="artwork">
-        <img src="images/can't-go-back.-miika-heart.webp"
-             alt="Can't Go Back">
-        <figcaption class="artwork-info">
-          <h2>Can't Go Back</h2>
-        </figcaption>
-      </figure>
+          <figure class="artwork">
+            <img src="images/That's-how-the-light-gets-in-miika-heart.webp"
+                 alt="That's How the Light Gets In"
+                 loading="lazy">
+            <figcaption class="artwork-info">
+              <h2 class="artwork-title">
+                That's How the Light Gets In
+              </h2>
+            </figcaption>
+          </figure>
 
-      <figure class="artwork">
-        <img src="images/bond-miika-heart.webp"
-             alt="Bond">
-        <figcaption class="artwork-info">
-          <h2>Bond</h2>
-        </figcaption>
-      </figure>
+          <figure class="artwork">
+            <img src="images/the-weight-of-it-all-miika-heart.webp"
+                 alt="The Weight of It All"
+                 loading="lazy">
+            <figcaption class="artwork-info">
+              <h2 class="artwork-title">The Weight of It All</h2>
+            </figcaption>
+          </figure>
 
-      <figure class="artwork">
-        <img src="images/That's-how-the-light-gets-in-miika-heart.webp"
-             alt="That's How the Light Gets In">
-        <figcaption class="artwork-info">
-          <h2>That's How the Light Gets In</h2>
-        </figcaption>
-      </figure>
+          <figure class="artwork">
+            <img src="images/new-future-miika-heart.webp"
+                 alt="New Future" loading="lazy">
+            <figcaption class="artwork-info">
+              <h2 class="artwork-title">New Future</h2>
+            </figcaption>
+          </figure>
 
-      <figure class="artwork">
-        <img src="images/the-weight-of-it-all-miika-heart.webp"
-             alt="The Weight of It All">
-        <figcaption class="artwork-info">
-          <h2>The Weight of It All</h2>
-        </figcaption>
-      </figure>
+          <figure class="artwork">
+            <img src="images/mother-miika-heart.webp"
+                 alt="Mother" loading="lazy">
+            <figcaption class="artwork-info">
+              <h2 class="artwork-title">Mother</h2>
+            </figcaption>
+          </figure>
 
-      <figure class="artwork">
-        <img src="images/new-future-miika-heart.webp"
-             alt="New Future">
-        <figcaption class="artwork-info">
-          <h2>New Future</h2>
-        </figcaption>
-      </figure>
+        </div>
+      </div>
 
-      <figure class="artwork">
-        <img src="images/mother-miika-heart.webp"
-             alt="Mother">
-        <figcaption class="artwork-info">
-          <h2>Mother</h2>
-        </figcaption>
-      </figure>
-
-    </div>
-  </div>
-
-</section>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <a class="wordmark" href="index.html">MIIKA HEART<span>®</span></a>
+    <a class="wordmark" href="index.html">
+      MIIKA HEART<span>®</span>
+    </a>
+
     <span>© <span class="year"></span> MIIKA HEART</span>
-    <a href="contact.html" data-en="GET IN TOUCH ↗" data-fi="OTA YHTEYTTÄ ↗">GET IN TOUCH ↗</a>
+
+    <a href="contact.html"
+       data-en="GET IN TOUCH ↗"
+       data-fi="OTA YHTEYTTÄ ↗">
+      GET IN TOUCH ↗
+    </a>
   </footer>
 
   <script src="js/main.js"></script>
+
 </body>
 </html>
