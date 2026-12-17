@@ -1,13 +1,17 @@
 
-(() => {
-  /* LANGUAGE SWITCHING */
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* =====================================
+     LANGUAGE SWITCHING
+  ===================================== */
 
   const languageButton = document.querySelector(".language-switch");
 
   function setLanguage(language) {
+
     document.documentElement.lang = language;
 
-    document.querySelectorAll("[data-en][data-fi]").forEach((element) => {
+    document.querySelectorAll("[data-en][data-fi]").forEach(element => {
       element.innerHTML = element.dataset[language];
     });
 
@@ -26,38 +30,46 @@
   let savedLanguage = "en";
 
   try {
-    savedLanguage = localStorage.getItem("miikaheart-language") || "en";
+    savedLanguage =
+      localStorage.getItem("miikaheart-language") || "en";
   } catch (error) {}
 
-  if (savedLanguage === "fi") {
-    setLanguage("fi");
-  }
+  setLanguage(savedLanguage);
 
   if (languageButton) {
     languageButton.addEventListener("click", () => {
-      setLanguage(
-        document.documentElement.lang === "en" ? "fi" : "en"
-      );
+
+      const newLanguage =
+        document.documentElement.lang === "en" ? "fi" : "en";
+
+      setLanguage(newLanguage);
     });
   }
 
 
-  /* MOBILE MENU */
+  /* =====================================
+     MOBILE MENU
+  ===================================== */
 
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".site-nav");
 
   if (menuButton && nav) {
+
     menuButton.addEventListener("click", () => {
+
       const isOpen = nav.classList.toggle("open");
 
       menuButton.setAttribute("aria-expanded", String(isOpen));
       menuButton.textContent = isOpen ? "Close" : "Menu";
     });
 
-    nav.querySelectorAll("a").forEach((link) => {
+    nav.querySelectorAll("a").forEach(link => {
+
       link.addEventListener("click", () => {
+
         nav.classList.remove("open");
+
         menuButton.setAttribute("aria-expanded", "false");
         menuButton.textContent = "Menu";
       });
@@ -65,18 +77,23 @@
   }
 
 
-  /* COPYRIGHT YEAR */
+  /* =====================================
+     COPYRIGHT YEAR
+  ===================================== */
 
-  document.querySelectorAll(".year").forEach((element) => {
+  document.querySelectorAll(".year").forEach(element => {
     element.textContent = new Date().getFullYear();
   });
 
 
-  /* HORIZONTAL ARTWORK GALLERY */
+  /* =====================================
+     PORTFOLIO GALLERY
+  ===================================== */
 
+  const viewport = document.querySelector(".artwork-viewport");
   const gallery = document.querySelector(".artwork-gallery");
 
-  if (!gallery) return;
+  if (!viewport || !gallery) return;
 
   const artworks = Array.from(
     gallery.querySelectorAll(".artwork")
@@ -84,80 +101,82 @@
 
   const previousButton = document.querySelector(".gallery-prev");
   const nextButton = document.querySelector(".gallery-next");
+
   const currentDisplay = document.querySelector("#gallery-current");
   const totalDisplay = document.querySelector("#gallery-total");
+
+  if (!artworks.length || !previousButton || !nextButton) return;
 
   let currentIndex = 0;
 
   if (totalDisplay) {
-    totalDisplay.textContent = String(artworks.length).padStart(2, "0");
+    totalDisplay.textContent =
+      String(artworks.length).padStart(2, "0");
   }
 
-  function updateCounter() {
-    if (currentDisplay) {
-      currentDisplay.textContent = String(currentIndex + 1).padStart(2, "0");
+
+  function updateGallery() {
+
+    const isMobile = window.matchMedia("(max-width: 760px)").matches;
+
+    if (isMobile) {
+      gallery.style.transform = "none";
+      return;
     }
-  }
-
-  function scrollToArtwork(index) {
-    currentIndex = Math.max(0, Math.min(index, artworks.length - 1));
 
     const artwork = artworks[currentIndex];
 
-    const galleryRect = gallery.getBoundingClientRect();
-    const artworkRect = artwork.getBoundingClientRect();
+    const offset = artwork.offsetLeft;
 
-    const targetPosition =
-      gallery.scrollLeft + artworkRect.left - galleryRect.left;
-
-    gallery.scrollTo({
-      left: targetPosition,
-      behavior: "smooth"
-    });
-
-    updateCounter();
+    gallery.style.transform =
+      `translate3d(${-offset}px, 0, 0)`;
   }
 
-  function findClosestArtwork() {
-    const galleryLeft = gallery.getBoundingClientRect().left;
 
-    let closestIndex = 0;
-    let closestDistance = Infinity;
+  function updateControls() {
 
-    artworks.forEach((artwork, index) => {
-      const distance = Math.abs(
-        artwork.getBoundingClientRect().left - galleryLeft
-      );
+    previousButton.disabled = currentIndex === 0;
+    nextButton.disabled = currentIndex === artworks.length - 1;
 
-      if (distance < closestDistance) {
-        closestDistance = distance;
-        closestIndex = index;
-      }
-    });
-
-    currentIndex = closestIndex;
-    updateCounter();
+    if (currentDisplay) {
+      currentDisplay.textContent =
+        String(currentIndex + 1).padStart(2, "0");
+    }
   }
 
-  if (previousButton) {
-    previousButton.addEventListener("click", () => {
-      scrollToArtwork(currentIndex - 1);
-    });
+
+  function goToArtwork(index) {
+
+    const isMobile = window.matchMedia("(max-width: 760px)").matches;
+
+    if (isMobile) return;
+
+    currentIndex = Math.max(
+      0,
+      Math.min(index, artworks.length - 1)
+    );
+
+    updateGallery();
+    updateControls();
   }
 
-  if (nextButton) {
-    nextButton.addEventListener("click", () => {
-      scrollToArtwork(currentIndex + 1);
-    });
-  }
 
-  gallery.addEventListener("scroll", () => {
-    window.requestAnimationFrame(findClosestArtwork);
+  previousButton.addEventListener("click", () => {
+    goToArtwork(currentIndex - 1);
   });
+
+
+  nextButton.addEventListener("click", () => {
+    goToArtwork(currentIndex + 1);
+  });
+
 
   /* Keyboard navigation */
 
-  document.addEventListener("keydown", (event) => {
+  document.addEventListener("keydown", event => {
+
+    if (window.matchMedia("(max-width: 760px)").matches) return;
+
     const target = event.target;
 
     if (
@@ -168,74 +187,42 @@
     }
 
     if (event.key === "ArrowRight") {
-      event.preventDefault();
-      scrollToArtwork(currentIndex + 1);
+      goToArtwork(currentIndex + 1);
     }
 
     if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      scrollToArtwork(currentIndex - 1);
+      goToArtwork(currentIndex - 1);
     }
   });
 
-  updateCounter();
 
-})();
+  /* Recalculate position when screen size changes */
 
-/* =========================================
-   PORTFOLIO — ONE-ARTWORK-AT-A-TIME NAVIGATION
-========================================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-  const viewport = document.querySelector(".artwork-viewport");
-  const gallery = document.querySelector(".artwork-gallery");
-  const artworks = Array.from(
-    document.querySelectorAll(".artwork-gallery .artwork")
-  );
-
-  const previousButton = document.querySelector(".gallery-previous");
-  const nextButton = document.querySelector(".gallery-next");
-
-  if (!viewport || !gallery || !artworks.length ||
-      !previousButton || !nextButton) return;
-
-  let currentIndex = 0;
-
-  function updateGallery(index) {
-    currentIndex = Math.max(0, Math.min(index, artworks.length - 1));
-
-    const target = artworks[currentIndex];
-
-    viewport.scrollTo({
-      left: target.offsetLeft - gallery.offsetLeft,
-      behavior: "smooth"
-    });
-
-    previousButton.disabled = currentIndex === 0;
-    nextButton.disabled = currentIndex === artworks.length - 1;
-  }
-
-  previousButton.addEventListener("click", () => {
-    updateGallery(currentIndex - 1);
+  window.addEventListener("resize", () => {
+    updateGallery();
   });
 
-  nextButton.addEventListener("click", () => {
-    updateGallery(currentIndex + 1);
+
+  /* Wait for images before positioning the gallery */
+
+  const images = Array.from(gallery.querySelectorAll("img"));
+
+  Promise.all(
+    images.map(image => {
+
+      if (image.complete) return Promise.resolve();
+
+      return new Promise(resolve => {
+        image.addEventListener("load", resolve, { once: true });
+        image.addEventListener("error", resolve, { once: true });
+      });
+    })
+  ).then(() => {
+    updateGallery();
+    updateControls();
   });
 
-  document.addEventListener("keydown", (event) => {
-    if (window.innerWidth <= 760) return;
 
-    if (document.querySelector(".artwork-viewer.is-open")) return;
+  updateControls();
 
-    if (event.key === "ArrowRight") {
-      updateGallery(currentIndex + 1);
-    }
-
-    if (event.key === "ArrowLeft") {
-      updateGallery(currentIndex - 1);
-    }
-  });
-
-  updateGallery(0);
 });
