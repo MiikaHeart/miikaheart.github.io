@@ -273,13 +273,7 @@ h1 em { color: var(--mauve); font-weight: 400; }
     max-height: none;
     object-fit: contain;
   }
-/* Hide portfolio navigation arrows on mobile */
-@media (max-width: 760px) {
-  .gallery-arrow,
-  .gallery-prev,
-  .gallery-next {
-    display: none !important;
-  }
+
 }
 }
 /* Mobile cherry blossom background */
