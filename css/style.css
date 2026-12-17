@@ -767,8 +767,8 @@ h1 em {
   }
 
   .gallery-controls {
-    display: none;
-  }
+  display: none;
+}
 
   .artwork-viewport {
     width: 86%;
