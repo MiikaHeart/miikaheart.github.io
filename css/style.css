@@ -140,43 +140,30 @@ h1 em { color: var(--mauve); font-weight: 400; }
   gap: 35px;
 }
 
-.artwork {
-  position: relative;
-  min-width: 0;
+.artwork-large {
+  grid-column: 1 / 8;
+  grid-row: span 10;
+}
+
+.artwork-small {
+  grid-column: 9 / 13;
+  grid-row: span 6;
+}
+
+.artwork-tall {
+  grid-column: 3 / 8;
+  grid-row: span 11;
+}
+
+.artwork-wide {
+  grid-column: 8 / 13;
+  grid-row: span 7;
 }
 
 .artwork img {
-  display: block;
   width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-.artwork:nth-child(1) {
-  grid-column: 1 / span 7;
-}
-
-.artwork:nth-child(2) {
-  grid-column: 9 / span 3;
-  margin-top: 120px;
-}
-
-.artwork:nth-child(3) {
-  grid-column: 2 / span 5;
-  margin-top: 50px;
-}
-
-.artwork:nth-child(4) {
-  grid-column: 8 / span 5;
-}
-
-.artwork:nth-child(5) {
-  grid-column: 1 / span 6;
-  margin-top: 80px;
-}
-
-.artwork:nth-child(6) {
-  grid-column: 8 / span 4;
-  margin-top: 140px;
+  height: 100%;
+  object-fit: cover;
 }
 
 
