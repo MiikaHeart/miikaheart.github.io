@@ -1625,3 +1625,13 @@ body.lightbox-open {
     transition: none;
   }
 }
+
+
+/* =========================================
+   VERSION II — CLEAN GALLERY (DETAILS IN LIGHTBOX)
+   Keep artwork information inside the pop-out only.
+========================================= */
+
+.portfolio-page-v2 .artwork-info {
+  display: none !important;
+}
