@@ -1635,3 +1635,55 @@ body.lightbox-open {
 .portfolio-page-v2 .artwork-info {
   display: none !important;
 }
+
+
+/* =========================================
+   VERSION II — MASONRY GALLERY
+   Independent artwork heights with even vertical gaps.
+========================================= */
+
+.portfolio-page-v2 .artwork-gallery {
+  display: block;
+  column-count: 4;
+  column-gap: 22px;
+}
+
+.portfolio-page-v2 .artwork-gallery .artwork {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 42px;
+  break-inside: avoid;
+  vertical-align: top;
+}
+
+@media (max-width: 1100px) {
+  .portfolio-page-v2 .artwork-gallery {
+    column-count: 3;
+    column-gap: 18px;
+  }
+
+  .portfolio-page-v2 .artwork-gallery .artwork {
+    margin-bottom: 36px;
+  }
+}
+
+@media (max-width: 760px) {
+  .portfolio-page-v2 .artwork-gallery {
+    column-count: 2;
+    column-gap: 14px;
+  }
+
+  .portfolio-page-v2 .artwork-gallery .artwork {
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 420px) {
+  .portfolio-page-v2 .artwork-gallery {
+    column-gap: 11px;
+  }
+
+  .portfolio-page-v2 .artwork-gallery .artwork {
+    margin-bottom: 28px;
+  }
+}
