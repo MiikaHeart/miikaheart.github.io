@@ -1646,8 +1646,8 @@ body.lightbox-open {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: start;
-  column-gap: 22px;
-  row-gap: 30px;
+  column-gap: 10px;
+  row-gap: 10px;
   width: 100%;
 }
 
