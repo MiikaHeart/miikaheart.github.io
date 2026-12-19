@@ -957,9 +957,18 @@ h1 em {
 
 .home-page-v2 .side-panel > .wordmark {
   display: inline-block;
-  margin: 4px 0 82px;
+  margin: 4px 0 0;
   font-size: 13px;
   letter-spacing: .24em;
+}
+
+.home-page-v2 .artist-signature {
+  display: block;
+  width: 112px;
+  max-width: 72%;
+  height: auto;
+  margin: 15px 0 64px;
+  opacity: .88;
 }
 
 .home-page-v2 .site-nav {
@@ -1092,6 +1101,10 @@ h1 em {
     font-size: 11px;
   }
 
+  .home-page-v2 .artist-signature {
+    display: none;
+  }
+
   .home-page-v2 .menu-toggle {
     display: block;
     padding: 10px 0 10px 12px;
@@ -1169,9 +1182,18 @@ h1 em {
 
 .portfolio-page-v2 .side-panel > .wordmark {
   display: inline-block;
-  margin: 4px 0 82px;
+  margin: 4px 0 0;
   font-size: 13px;
   letter-spacing: .24em;
+}
+
+.portfolio-page-v2 .artist-signature {
+  display: block;
+  width: 112px;
+  max-width: 72%;
+  height: auto;
+  margin: 15px 0 64px;
+  opacity: .88;
 }
 
 .portfolio-page-v2 .site-nav {
@@ -1351,6 +1373,10 @@ h1 em {
   .portfolio-page-v2 .side-panel > .wordmark {
     margin: 0;
     font-size: 11px;
+  }
+
+  .portfolio-page-v2 .artist-signature {
+    display: none;
   }
 
   .portfolio-page-v2 .menu-toggle {
