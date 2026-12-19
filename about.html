@@ -4,43 +4,70 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5f2">
-  <meta name="description" content="About Miika Heart, independent artist.">
+  <meta name="description" content="Learn more about Miika Heart and the artist's work.">
   <title>About — Miika Heart</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <a class="wordmark" href="index.html">MIIKA HEART<span>®</span></a>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">Menu</button>
+<body class="portfolio-page-v2 about-page-v2">
+
+  <aside class="side-panel">
+    <a class="wordmark" href="index.html" aria-label="Miika Heart home">MIIKA HEART<span>®</span></a>
+    <img class="artist-signature" src="images/MiikaHeartSignatureSmaller.png" alt="Miika Heart signature">
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">Menu</button>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="index.html" data-en="Home" data-fi="Etusivu">Home</a>
-      <a href="portfolio.html" data-en="Portfolio" data-fi="Portfolio">Portfolio</a>
+      <a href="portfolio.html" data-en="Gallery" data-fi="Galleria">Gallery</a>
+      <a href="available-works.html" data-en="Available Works" data-fi="Myytävät teokset">Available Works</a>
       <a class="active" href="about.html" data-en="About" data-fi="Taiteilijasta">About</a>
       <a href="contact.html" data-en="Contact" data-fi="Yhteys">Contact</a>
     </nav>
-    <button class="language-switch" type="button" aria-label="Switch language">FI <span>/</span> EN</button>
-  </header>
+    <div class="side-panel-bottom">
+      <div class="social-icons" aria-label="Social media">
+        <a class="social-icon" href="https://www.instagram.com/miikaheart/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.7" cy="6.6" r=".8" class="icon-fill"/></svg>
+        </a>
+        <a class="social-icon" href="https://www.facebook.com/miikaheart" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z"/></svg>
+        </a>
+        <a class="social-icon" href="mailto:heartmiika@gmail.com" title="Email" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m4 7 8 6 8-6"/></svg>
+        </a>
+      </div>
+      <button class="language-switch" type="button" aria-label="Switch language">FI <span>/</span> EN</button>
+    </div>
+  </aside>
 
-  <main class="page-main about-page">
-    <section class="about-layout">
-      <div class="about-art"><img src="images/blossom-background.webp" alt="Watercolor painting of delicate pink blossoms on a branch"></div>
-      <div class="about-copy">
-        <p class="eyebrow" data-en="THE ARTIST" data-fi="TAITEILIJA">THE ARTIST</p>
-        <h1 data-en="Hello, I'm<br><em>Miika.</em>" data-fi="Hei, olen<br><em>Miika.</em>">Hello, I'm<br><em>Miika.</em></h1>
-        <p data-en="I'm an independent artist based in Finland. This space is a home for my work and the ideas, subjects and moments that inspire it." data-fi="Olen Suomessa toimiva itsenäinen taiteilija. Tämä sivusto on koti teoksilleni sekä niitä inspiroiville ajatuksille, aiheille ja hetkille.">I'm an independent artist based in Finland. This space is a home for my work and the ideas, subjects and moments that inspire it.</p>
-        <p class="about-note" data-en="More about my practice coming soon." data-fi="Lisää taiteellisesta työskentelystäni tulossa myöhemmin.">More about my practice coming soon.</p>
-        <a class="text-link" href="portfolio.html"><span data-en="DISCOVER MY WORK" data-fi="TUTUSTU TEOKSIINI">DISCOVER MY WORK</span><span>↗</span></a>
+  <main class="about-stage">
+    <section class="about-intro">
+      <div class="about-image-wrap">
+        <img src="images/blossom-background.webp" alt="Artwork by Miika Heart">
+        <span class="about-image-caption" data-en="MIIKA HEART — ARTIST" data-fi="MIIKA HEART — TAITEILIJA">MIIKA HEART — ARTIST</span>
+      </div>
+      <div class="about-intro-copy">
+        <p class="eyebrow" data-en="A LITTLE ABOUT THE ARTIST" data-fi="TAITEILIJASTA">A LITTLE ABOUT THE ARTIST</p>
+        <h1 data-en="The person<br>behind the <em>work.</em>" data-fi="Tekijä<br>teosten <em>takana.</em>">The person<br>behind the <em>work.</em></h1>
+        <p class="about-placeholder" data-en="This is a space for your own introduction. You could tell visitors a little about yourself and what brought you to art." data-fi="Tähän tulee oma esittelysi. Voit kertoa kävijöille hieman itsestäsi ja siitä, mikä toi sinut taiteen pariin.">This is a space for your own introduction. You could tell visitors a little about yourself and what brought you to art.</p>
+        <span class="about-writing-note" data-en="YOUR INTRODUCTION" data-fi="OMA ESITTELY">YOUR INTRODUCTION</span>
       </div>
     </section>
+    <section class="about-practice">
+      <div>
+        <p class="eyebrow" data-en="THE ARTISTIC PRACTICE" data-fi="TAITEELLINEN TYÖSKENTELY">THE ARTISTIC PRACTICE</p>
+        <h2 data-en="A little more<br><em>about the work.</em>" data-fi="Hieman lisää<br><em>taiteesta.</em>">A little more<br><em>about the work.</em></h2>
+      </div>
+      <div class="about-practice-copy">
+        <p class="about-placeholder" data-en="Use this section to describe your materials, techniques, subjects or the ideas that find their way into your paintings. There is no need to cover everything — a few honest sentences are enough." data-fi="Tässä osiossa voit kertoa käyttämistäsi materiaaleista, tekniikoista, aiheista tai ajatuksista, jotka näkyvät maalauksissasi. Kaikkea ei tarvitse käsitellä — muutama omaääninen lause riittää.">Use this section to describe your materials, techniques, subjects or the ideas that find their way into your paintings. There is no need to cover everything — a few honest sentences are enough.</p>
+        <span class="about-writing-note" data-en="ABOUT YOUR ART" data-fi="TAITEESTASI">ABOUT YOUR ART</span>
+      </div>
+    </section>
+    <div class="about-end-link">
+      <p data-en="Thank you for taking a look." data-fi="Kiitos, että tutustuit sivuihini.">Thank you for taking a look.</p>
+      <a class="text-link" href="portfolio.html"><span data-en="EXPLORE THE GALLERY" data-fi="TUTUSTU GALLERIAAN">EXPLORE THE GALLERY</span><span>↗</span></a>
+    </div>
   </main>
-  <footer class="site-footer">
-    <a class="wordmark" href="index.html">MIIKA HEART<span>®</span></a>
-    <span>© <span class="year"></span> MIIKA HEART</span>
-    <a href="contact.html" data-en="GET IN TOUCH ↗" data-fi="OTA YHTEYTTÄ ↗">GET IN TOUCH ↗</a>
-  </footer>
   <script src="js/main.js"></script>
 </body>
 </html>
