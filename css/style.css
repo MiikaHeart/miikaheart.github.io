@@ -1638,25 +1638,24 @@ body.lightbox-open {
 
 
 /* =========================================
-   VERSION II — EVEN FOUR-COLUMN GALLERY
-   Equal gutters; natural artwork proportions.
+   VERSION II — MASONRY GALLERY
+   Natural image proportions with even gutters.
+   CSS columns let each artwork keep its own height.
 ========================================= */
 
 .portfolio-page-v2 .artwork-gallery {
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
-  column-gap: 10px;
-  row-gap: 10px;
+  display: block !important;
+  column-count: 4;
+  column-gap: 18px;
   width: 100%;
 }
 
 .portfolio-page-v2 .artwork-gallery .artwork {
-  display: block;
+  display: inline-block;
   width: 100%;
-  margin: 0;
-  break-inside: auto;
-  align-self: start;
+  margin: 0 0 18px;
+  break-inside: avoid;
+  vertical-align: top;
 }
 
 .portfolio-page-v2 .artwork-gallery .artwork img {
@@ -1668,23 +1667,32 @@ body.lightbox-open {
 
 @media (max-width: 1100px) {
   .portfolio-page-v2 .artwork-gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 18px;
-    row-gap: 26px;
+    column-count: 3;
+    column-gap: 16px;
+  }
+
+  .portfolio-page-v2 .artwork-gallery .artwork {
+    margin-bottom: 16px;
   }
 }
 
 @media (max-width: 760px) {
   .portfolio-page-v2 .artwork-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-count: 2;
     column-gap: 14px;
-    row-gap: 24px;
+  }
+
+  .portfolio-page-v2 .artwork-gallery .artwork {
+    margin-bottom: 14px;
   }
 }
 
 @media (max-width: 420px) {
   .portfolio-page-v2 .artwork-gallery {
     column-gap: 11px;
-    row-gap: 22px;
+  }
+
+  .portfolio-page-v2 .artwork-gallery .artwork {
+    margin-bottom: 11px;
   }
 }
