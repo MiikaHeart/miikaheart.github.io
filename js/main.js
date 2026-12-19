@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
       status: "not-for-sale"
     },
     {
-      image: "red-wolf-miika-heart.webp",
+      image: "images/red-wolf-miika-heart.webp",
       title: "Red wolf",
       medium: "Watercolor on paper",
       dimensions: "14,8 x 21",
@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
       status: "Available"
     },
                           {
-      image: "self-portrait-miika-heart.webp",
+      image: "images/self-portrait-miika-heart.webp",
       title: "Self-portrait",
       medium: "Oil on canvas board",
       dimensions: "24 x 30 cm",
@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
       status: "not-for-sale"
     },
                           {
-      image: "moment-in-time-miika-heart.webp",
+      image: "images/moment-in-time-miika-heart.webp",
       title: "Moment in time",
       medium: "Oil on canvas board",
       dimensions: "40 x 50 cm",
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
       status: "Available"
     },
                           {
-      image: "held-you-for-a-little-while-miika-heart.webp",
+      image: "images/held-you-for-a-little-while-miika-heart.webp",
       title: "Held you for a little while",
       medium: "Watercolor on paper",
       dimensions: "21 x 29,7 cm",
