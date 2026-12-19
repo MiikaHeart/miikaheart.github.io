@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
       year: "2025",
-      status: "not-for-sale"
+      status: "available"
     },
     {
       image: "images/bond-miika-heart.webp",
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
       year: "2026",
-      status: "not-for-sale"
+      status: "available"
     },
     {
       image: "images/mother-miika-heart.webp",
@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
       year: "2026",
-      status: "not-for-sale"
+      status: "available"
     },
     {
       image: "images/That's-how-the-light-gets-in-miika-heart.webp",
@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
       year: "2026",
-      status: "not-for-sale"
+      status: "available"
     },
     {
       image: "images/the-weight-of-it-all-miika-heart.webp",
