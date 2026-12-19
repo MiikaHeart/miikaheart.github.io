@@ -134,6 +134,57 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================
+     FOUR-COLUMN MASONRY PLACEMENT
+     First four artworks appear across the top.
+     Later artworks fill the currently shortest column.
+  ===================================== */
+
+  if (gallery) {
+    const items = Array.from(gallery.querySelectorAll(".artwork"));
+    const imagePromises = items.map(item => {
+      const image = item.querySelector("img");
+      image.loading = "eager";
+      if (image.complete && image.naturalWidth) return Promise.resolve();
+      return new Promise(resolve => {
+        image.addEventListener("load", resolve, { once: true });
+        image.addEventListener("error", resolve, { once: true });
+      });
+    });
+
+    Promise.all(imagePromises).then(() => {
+      const columnCount = window.matchMedia("(max-width: 760px)").matches ? 2 :
+        window.matchMedia("(max-width: 1100px)").matches ? 3 : 4;
+      const columns = Array.from({ length: columnCount }, () => {
+        const column = document.createElement("div");
+        column.className = "artwork-column";
+        gallery.appendChild(column);
+        return { element: column, height: 0 };
+      });
+
+      items.forEach((item, index) => {
+        let target;
+        if (index < columnCount) {
+          target = columns[index];
+        } else {
+          target = columns.reduce((shortest, column) =>
+            column.height < shortest.height ? column : shortest
+          );
+        }
+
+        const image = item.querySelector("img");
+        const width = gallery.clientWidth / columnCount;
+        const estimatedHeight = image.naturalHeight && image.naturalWidth
+          ? width * image.naturalHeight / image.naturalWidth
+          : width;
+
+        target.element.appendChild(item);
+        target.height += estimatedHeight + 18;
+      });
+    });
+  }
+
+
+  /* =====================================
      ARTWORK LIGHTBOX / POP-OUT
   ===================================== */
 
