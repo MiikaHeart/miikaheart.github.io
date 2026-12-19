@@ -1652,7 +1652,7 @@ body.lightbox-open {
 .portfolio-page-v2 .artwork-column {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 10px;
   min-width: 0;
 }
 
