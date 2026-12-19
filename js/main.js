@@ -112,12 +112,15 @@ document.addEventListener("DOMContentLoaded", () => {
   ===================================== */
 
   const gallery = document.querySelector(".artwork-gallery");
+  const galleryArtworks = document.body.dataset.galleryFilter === "available"
+    ? artworks.filter(artwork => artwork.status === "available")
+    : artworks;
 
   if (gallery) {
 
     gallery.replaceChildren();
 
-    artworks.forEach((artwork, index) => {
+    galleryArtworks.forEach((artwork, index) => {
 
       const figure = document.createElement("figure");
       figure.className = "artwork";
@@ -310,8 +313,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextLightboxButton = lightbox.querySelector(".lightbox-next");
 
     function showArtwork(index) {
-      activeArtworkIndex = (index + artworks.length) % artworks.length;
-      const artwork = artworks[activeArtworkIndex];
+      activeArtworkIndex = (index + galleryArtworks.length) % galleryArtworks.length;
+      const artwork = galleryArtworks[activeArtworkIndex];
 
       lightboxImage.src = artwork.image;
       lightboxImage.alt = artwork.title;
@@ -322,8 +325,8 @@ document.addEventListener("DOMContentLoaded", () => {
         artwork.status === "sold" ? "SOLD" :
         artwork.status === "available" ? "AVAILABLE" : "";
 
-      previousLightboxButton.disabled = artworks.length < 2;
-      nextLightboxButton.disabled = artworks.length < 2;
+      previousLightboxButton.disabled = galleryArtworks.length < 2;
+      nextLightboxButton.disabled = galleryArtworks.length < 2;
     }
 
     function openLightbox(index) {
