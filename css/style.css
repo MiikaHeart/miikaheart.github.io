@@ -1689,3 +1689,32 @@ body.lightbox-open {
   .portfolio-page-v2 .artwork-gallery,
   .portfolio-page-v2 .artwork-column { gap: 11px; }
 }
+
+
+/* =========================================
+   VERSION II — SOLD LABEL ON GALLERY IMAGES
+========================================= */
+
+.portfolio-page-v2 .artwork-sold-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-block;
+  padding: 7px 10px;
+  background: rgba(247, 245, 242, .94);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font: 600 8px/1 var(--sans);
+  letter-spacing: .16em;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .portfolio-page-v2 .artwork-sold-badge {
+    top: 8px;
+    left: 8px;
+    padding: 6px 8px;
+    font-size: 7px;
+  }
+}
