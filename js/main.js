@@ -78,6 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
       dimensions: "21 x 29,7 cm",
       year: "2022",
       status: "available"
+                            
     },
                           {
       image: "images/self-portrait-miika-heart.webp",
