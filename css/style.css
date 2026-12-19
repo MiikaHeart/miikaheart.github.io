@@ -929,3 +929,217 @@ h1 em {
     padding: 17px 9% 22px !important;
   }
 }
+
+
+/* =========================================
+   VERSION B — SIDEBAR HOMEPAGE
+   Isolated to the homepage so Version A pages
+   keep their existing layout and styling.
+========================================= */
+
+.home-page-v2 {
+  --side-width: 246px;
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.home-page-v2 .side-panel {
+  position: fixed;
+  z-index: 30;
+  inset: 0 auto 0 0;
+  width: var(--side-width);
+  padding: 54px 28px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--paper);
+}
+
+.home-page-v2 .side-panel > .wordmark {
+  display: inline-block;
+  margin: 4px 0 82px;
+  font-size: 13px;
+  letter-spacing: .24em;
+}
+
+.home-page-v2 .site-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.home-page-v2 .site-nav a {
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+
+.home-page-v2 .side-panel-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.home-page-v2 .social-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  color: var(--mauve);
+}
+
+.home-page-v2 .social-icon {
+  display: inline-flex;
+  width: 19px;
+  height: 19px;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-page-v2 .social-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-page-v2 .social-icon svg .icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.home-page-v2 .language-switch {
+  justify-self: auto;
+  padding: 8px;
+  font-size: 9px;
+}
+
+.home-page-v2 .menu-toggle {
+  display: none;
+}
+
+.home-page-v2 .home-stage {
+  min-height: 100vh;
+  margin-left: var(--side-width);
+  padding: 7vh 4.2vw 6vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-page-v2 .home-feature {
+  width: min(100%, 1190px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  animation: appear 1s ease both;
+}
+
+.home-page-v2 .home-feature-picture {
+  width: 100%;
+  height: 78vh;
+  min-height: 420px;
+  max-height: 760px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.home-page-v2 .home-feature-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.home-page-v2 .home-feature-caption {
+  display: flex;
+  justify-content: space-between;
+  padding: 17px 1px 0;
+  color: var(--muted);
+  font: 8px/1.5 var(--sans);
+  letter-spacing: .2em;
+}
+
+@media (max-width: 760px) {
+  .home-page-v2 {
+    --side-width: 0px;
+  }
+
+  .home-page-v2 .side-panel {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 72px;
+    padding: 0 6%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    background: rgba(247,245,242,.96);
+    backdrop-filter: blur(12px);
+  }
+
+  .home-page-v2 .side-panel > .wordmark {
+    margin: 0;
+    font-size: 11px;
+  }
+
+  .home-page-v2 .menu-toggle {
+    display: block;
+    padding: 10px 0 10px 12px;
+    font-size: 9px;
+  }
+
+  .home-page-v2 .site-nav {
+    display: none;
+    position: absolute;
+    top: 71px;
+    left: 0;
+    right: 0;
+    padding: 25px 20px 30px;
+    gap: 20px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .home-page-v2 .site-nav.open {
+    display: flex;
+  }
+
+  .home-page-v2 .side-panel-bottom {
+    display: none;
+  }
+
+  .home-page-v2 .home-stage {
+    min-height: 100svh;
+    margin-left: 0;
+    padding: 92px 5vw 35px;
+  }
+
+  .home-page-v2 .home-feature-picture {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .home-page-v2 .home-feature-picture img {
+    width: 100%;
+    height: auto;
+    max-height: 72svh;
+    object-fit: contain;
+  }
+
+  .home-page-v2 .home-feature-caption {
+    padding-top: 13px;
+    font-size: 7px;
+  }
+}
