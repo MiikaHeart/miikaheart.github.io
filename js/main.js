@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
       year: "2025",
-      status: "not-for-sale"
+      status: "Sold"
     },
     {
       image: "images/new-future-miika-heart.webp",
@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "24 × 32 cm",
       year: "2019",
-      status: "not-for-sale"
+      status: "Sold"
     },
     {
       image: "images/red-wolf-miika-heart.webp",
