@@ -120,6 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const figure = document.createElement("figure");
       figure.className = "artwork";
+      figure.dataset.artworkIndex = String(index);
       figure.dataset.status = artwork.status || "not-for-sale";
 
       const image = document.createElement("img");
@@ -335,8 +336,8 @@ document.addEventListener("DOMContentLoaded", () => {
     gallery.addEventListener("click", event => {
       const figure = event.target.closest(".artwork");
       if (!figure) return;
-      const index = Array.from(gallery.querySelectorAll(".artwork")).indexOf(figure);
-      if (index !== -1) openLightbox(index);
+      const index = Number(figure.dataset.artworkIndex);
+      if (Number.isInteger(index)) openLightbox(index);
     });
 
     gallery.querySelectorAll(".artwork img").forEach(image => {
