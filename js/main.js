@@ -135,50 +135,78 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* =====================================
      FOUR-COLUMN MASONRY PLACEMENT
-     First four artworks appear across the top.
+     The first four artworks form the first visual row.
      Later artworks fill the currently shortest column.
+     Every gap is controlled by the same CSS gap value.
   ===================================== */
 
   if (gallery) {
     const items = Array.from(gallery.querySelectorAll(".artwork"));
-    const imagePromises = items.map(item => {
+    let lastGalleryWidth = 0;
+    let resizeTimer;
+
+    const waitForImages = Promise.all(items.map(item => {
       const image = item.querySelector("img");
       image.loading = "eager";
-      if (image.complete && image.naturalWidth) return Promise.resolve();
+
+      if (image.complete) return Promise.resolve();
+
       return new Promise(resolve => {
         image.addEventListener("load", resolve, { once: true });
         image.addEventListener("error", resolve, { once: true });
       });
-    });
+    }));
 
-    Promise.all(imagePromises).then(() => {
-      const columnCount = window.matchMedia("(max-width: 760px)").matches ? 2 :
-        window.matchMedia("(max-width: 1100px)").matches ? 3 : 4;
-      const columns = Array.from({ length: columnCount }, () => {
-        const column = document.createElement("div");
-        column.className = "artwork-column";
-        gallery.appendChild(column);
-        return { element: column, height: 0 };
+    function getColumnCount() {
+      if (window.matchMedia("(max-width: 760px)").matches) return 2;
+      if (window.matchMedia("(max-width: 1100px)").matches) return 3;
+      return 4;
+    }
+
+    function buildMasonry() {
+      const galleryWidth = gallery.clientWidth;
+      if (!galleryWidth) return;
+
+      lastGalleryWidth = galleryWidth;
+      gallery.replaceChildren();
+
+      const columns = Array.from({ length: getColumnCount() }, () => {
+        const element = document.createElement("div");
+        element.className = "artwork-column";
+        gallery.appendChild(element);
+        return element;
       });
 
       items.forEach((item, index) => {
-        let target;
-        if (index < columnCount) {
-          target = columns[index];
+        let targetColumn;
+
+        // Place the first four paintings side by side.
+        if (index < columns.length) {
+          targetColumn = columns[index];
         } else {
-          target = columns.reduce((shortest, column) =>
-            column.height < shortest.height ? column : shortest
+          // Measure the real rendered column height, rather than estimating it.
+          targetColumn = columns.reduce((shortest, column) =>
+            column.getBoundingClientRect().height <
+            shortest.getBoundingClientRect().height ? column : shortest
           );
         }
 
-        const image = item.querySelector("img");
-        const width = gallery.clientWidth / columnCount;
-        const estimatedHeight = image.naturalHeight && image.naturalWidth
-          ? width * image.naturalHeight / image.naturalWidth
-          : width;
+        targetColumn.appendChild(item);
+      });
+    }
 
-        target.element.appendChild(item);
-        target.height += estimatedHeight + 18;
+    waitForImages.then(() => {
+      buildMasonry();
+
+      // Rebuild when the gallery width changes so proportions and columns
+      // remain correct after resizing or rotating a device.
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (Math.abs(gallery.clientWidth - lastGalleryWidth) > 1) {
+            buildMasonry();
+          }
+        }, 180);
       });
     });
   }
