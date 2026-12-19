@@ -1638,27 +1638,31 @@ body.lightbox-open {
 
 
 /* =========================================
-   VERSION II — MASONRY GALLERY
-   Natural image proportions with even gutters.
-   CSS columns let each artwork keep its own height.
+   VERSION II — FOUR-COLUMN MASONRY GALLERY
 ========================================= */
 
 .portfolio-page-v2 .artwork-gallery {
-  display: block !important;
-  column-count: 4;
-  column-gap: 18px;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
   width: 100%;
 }
 
-.portfolio-page-v2 .artwork-gallery .artwork {
-  display: inline-block;
-  width: 100%;
-  margin: 0 0 18px;
-  break-inside: avoid;
-  vertical-align: top;
+.portfolio-page-v2 .artwork-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
 }
 
-.portfolio-page-v2 .artwork-gallery .artwork img {
+.portfolio-page-v2 .artwork-column .artwork {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.portfolio-page-v2 .artwork-column .artwork img {
   display: block;
   width: 100%;
   height: auto;
@@ -1667,32 +1671,21 @@ body.lightbox-open {
 
 @media (max-width: 1100px) {
   .portfolio-page-v2 .artwork-gallery {
-    column-count: 3;
-    column-gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
   }
-
-  .portfolio-page-v2 .artwork-gallery .artwork {
-    margin-bottom: 16px;
-  }
+  .portfolio-page-v2 .artwork-column { gap: 16px; }
 }
 
 @media (max-width: 760px) {
   .portfolio-page-v2 .artwork-gallery {
-    column-count: 2;
-    column-gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
-
-  .portfolio-page-v2 .artwork-gallery .artwork {
-    margin-bottom: 14px;
-  }
+  .portfolio-page-v2 .artwork-column { gap: 14px; }
 }
 
 @media (max-width: 420px) {
-  .portfolio-page-v2 .artwork-gallery {
-    column-gap: 11px;
-  }
-
-  .portfolio-page-v2 .artwork-gallery .artwork {
-    margin-bottom: 11px;
-  }
+  .portfolio-page-v2 .artwork-gallery,
+  .portfolio-page-v2 .artwork-column { gap: 11px; }
 }
