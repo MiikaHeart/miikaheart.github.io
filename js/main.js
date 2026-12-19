@@ -12,42 +12,48 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "Can't Go Back",
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
-      year: "2025"
+      year: "2025",
+      status: "not-for-sale"
     },
     {
       image: "images/bond-miika-heart.webp",
       title: "Bond",
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
-      year: "2026"
+      year: "2026",
+      status: "not-for-sale"
     },
     {
       image: "images/mother-miika-heart.webp",
       title: "Mother",
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
-      year: "2025"
+      year: "2025",
+      status: "not-for-sale"
     },
     {
       image: "images/new-future-miika-heart.webp",
       title: "New Future",
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
-      year: "2026"
+      year: "2026",
+      status: "not-for-sale"
     },
     {
       image: "images/That's-how-the-light-gets-in-miika-heart.webp",
       title: "That's How the Light Gets In",
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
-      year: "2026"
+      year: "2026",
+      status: "not-for-sale"
     },
     {
       image: "images/the-weight-of-it-all-miika-heart.webp",
       title: "The Weight of It All",
       medium: "Watercolor on paper",
       dimensions: "24 × 32 cm",
-      year: "2019"
+      year: "2019",
+      status: "not-for-sale"
     }
   ];
 
@@ -66,6 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const figure = document.createElement("figure");
       figure.className = "artwork";
+      figure.dataset.status = artwork.status || "not-for-sale";
 
       const image = document.createElement("img");
       image.src = artwork.image;
@@ -108,6 +115,13 @@ document.addEventListener("DOMContentLoaded", () => {
         meta.className = "artwork-meta";
         meta.textContent = details.join(" · ");
         caption.appendChild(meta);
+      }
+
+      if (artwork.status === "sold") {
+        const status = document.createElement("span");
+        status.className = "artwork-status";
+        status.textContent = "SOLD";
+        caption.appendChild(status);
       }
 
       figure.appendChild(image);
