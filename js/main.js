@@ -134,6 +134,110 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================
+     ARTWORK LIGHTBOX / POP-OUT
+  ===================================== */
+
+  if (gallery) {
+    let activeArtworkIndex = 0;
+    let lastFocusedElement = null;
+
+    const lightbox = document.createElement("div");
+    lightbox.className = "artwork-lightbox";
+    lightbox.setAttribute("aria-hidden", "true");
+    lightbox.innerHTML = `
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <section class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Artwork details">
+        <button class="lightbox-close" type="button" aria-label="Close artwork details">&times;</button>
+        <button class="lightbox-nav lightbox-previous" type="button" aria-label="Previous artwork">&#8592;</button>
+        <div class="lightbox-image-wrap"><img class="lightbox-image" src="" alt=""></div>
+        <div class="lightbox-details">
+          <p class="lightbox-eyebrow">MIIKA HEART</p>
+          <h2 class="lightbox-title"></h2>
+          <p class="lightbox-medium"></p>
+          <p class="lightbox-meta"></p>
+          <p class="lightbox-status"></p>
+        </div>
+        <button class="lightbox-nav lightbox-next" type="button" aria-label="Next artwork">&#8594;</button>
+      </section>
+    `;
+    document.body.appendChild(lightbox);
+
+    const lightboxImage = lightbox.querySelector(".lightbox-image");
+    const lightboxTitle = lightbox.querySelector(".lightbox-title");
+    const lightboxMedium = lightbox.querySelector(".lightbox-medium");
+    const lightboxMeta = lightbox.querySelector(".lightbox-meta");
+    const lightboxStatus = lightbox.querySelector(".lightbox-status");
+    const closeLightboxButton = lightbox.querySelector(".lightbox-close");
+    const previousLightboxButton = lightbox.querySelector(".lightbox-previous");
+    const nextLightboxButton = lightbox.querySelector(".lightbox-next");
+
+    function showArtwork(index) {
+      activeArtworkIndex = (index + artworks.length) % artworks.length;
+      const artwork = artworks[activeArtworkIndex];
+
+      lightboxImage.src = artwork.image;
+      lightboxImage.alt = artwork.title;
+      lightboxTitle.textContent = artwork.title;
+      lightboxMedium.textContent = artwork.medium || "";
+      lightboxMeta.textContent = [artwork.dimensions, artwork.year].filter(Boolean).join(" · ");
+      lightboxStatus.textContent =
+        artwork.status === "sold" ? "SOLD" :
+        artwork.status === "available" ? "AVAILABLE" : "";
+
+      previousLightboxButton.disabled = artworks.length < 2;
+      nextLightboxButton.disabled = artworks.length < 2;
+    }
+
+    function openLightbox(index) {
+      lastFocusedElement = document.activeElement;
+      showArtwork(index);
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.classList.add("lightbox-open");
+      closeLightboxButton.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lightbox-open");
+      lightboxImage.removeAttribute("src");
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    gallery.addEventListener("click", event => {
+      const figure = event.target.closest(".artwork");
+      if (!figure) return;
+      const index = Array.from(gallery.querySelectorAll(".artwork")).indexOf(figure);
+      if (index !== -1) openLightbox(index);
+    });
+
+    gallery.querySelectorAll(".artwork img").forEach(image => {
+      image.tabIndex = 0;
+      image.setAttribute("role", "button");
+      image.setAttribute("aria-label", `View ${image.alt} artwork details`);
+      image.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          image.closest(".artwork").click();
+        }
+      });
+    });
+
+    closeLightboxButton.addEventListener("click", closeLightbox);
+    lightbox.querySelector("[data-lightbox-close]").addEventListener("click", closeLightbox);
+    previousLightboxButton.addEventListener("click", () => showArtwork(activeArtworkIndex - 1));
+    nextLightboxButton.addEventListener("click", () => showArtwork(activeArtworkIndex + 1));
+
+    document.addEventListener("keydown", event => {
+      if (!lightbox.classList.contains("is-open")) return;
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") showArtwork(activeArtworkIndex - 1);
+      if (event.key === "ArrowRight") showArtwork(activeArtworkIndex + 1);
+    });
+  }
+
+  /* =====================================
      LANGUAGE SWITCHING
   ===================================== */
 
@@ -229,7 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const previousButton = document.querySelector(".gallery-prev");
   const nextButton = document.querySelector(".gallery-next");
 
-  if (!gallery || !viewport || !previousButton || !nextButton) {
+  if (!gallery || !viewport) {
     return;
   }
 
@@ -262,10 +366,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateControls() {
 
-    previousButton.disabled = currentIndex === 0;
+    if (previousButton) previousButton.disabled = currentIndex === 0;
 
-    nextButton.disabled =
-      currentIndex === artworkItems.length - 1;
+    if (nextButton) {
+      nextButton.disabled = currentIndex === artworkItems.length - 1;
+    }
 
   }
 
@@ -287,13 +392,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  previousButton.addEventListener("click", () => {
-    goToArtwork(currentIndex - 1);
-  });
+  if (previousButton) {
+    previousButton.addEventListener("click", () => {
+      goToArtwork(currentIndex - 1);
+    });
+  }
 
-  nextButton.addEventListener("click", () => {
-    goToArtwork(currentIndex + 1);
-  });
+  if (nextButton) {
+    nextButton.addEventListener("click", () => {
+      goToArtwork(currentIndex + 1);
+    });
+  }
 
 
   /* Keyboard navigation */
