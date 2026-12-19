@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
       dimensions: "24 × 32 cm",
       year: "2019",
       status: "not-for-sale"
-    }
+    },
     {
       image: "red-wolf-miika-heart.webp",
       title: "Red wolf",
