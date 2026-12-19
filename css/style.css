@@ -1638,52 +1638,53 @@ body.lightbox-open {
 
 
 /* =========================================
-   VERSION II — MASONRY GALLERY
-   Independent artwork heights with even vertical gaps.
+   VERSION II — EVEN FOUR-COLUMN GALLERY
+   Equal gutters; natural artwork proportions.
 ========================================= */
 
 .portfolio-page-v2 .artwork-gallery {
-  display: block;
-  column-count: 4;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
   column-gap: 22px;
+  row-gap: 30px;
+  width: 100%;
 }
 
 .portfolio-page-v2 .artwork-gallery .artwork {
-  display: inline-block;
+  display: block;
   width: 100%;
-  margin: 0 0 42px;
-  break-inside: avoid;
-  vertical-align: top;
+  margin: 0;
+  break-inside: auto;
+  align-self: start;
+}
+
+.portfolio-page-v2 .artwork-gallery .artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 @media (max-width: 1100px) {
   .portfolio-page-v2 .artwork-gallery {
-    column-count: 3;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 18px;
-  }
-
-  .portfolio-page-v2 .artwork-gallery .artwork {
-    margin-bottom: 36px;
+    row-gap: 26px;
   }
 }
 
 @media (max-width: 760px) {
   .portfolio-page-v2 .artwork-gallery {
-    column-count: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 14px;
-  }
-
-  .portfolio-page-v2 .artwork-gallery .artwork {
-    margin-bottom: 32px;
+    row-gap: 24px;
   }
 }
 
 @media (max-width: 420px) {
   .portfolio-page-v2 .artwork-gallery {
     column-gap: 11px;
-  }
-
-  .portfolio-page-v2 .artwork-gallery .artwork {
-    margin-bottom: 28px;
+    row-gap: 22px;
   }
 }
