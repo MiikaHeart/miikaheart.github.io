@@ -175,6 +175,15 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       figure.appendChild(image);
+
+      if (artwork.status === "sold") {
+        const soldBadge = document.createElement("span");
+        soldBadge.className = "artwork-sold-badge";
+        soldBadge.textContent = "SOLD";
+        soldBadge.setAttribute("aria-label", "Sold");
+        figure.appendChild(soldBadge);
+      }
+
       figure.appendChild(caption);
       gallery.appendChild(figure);
 
