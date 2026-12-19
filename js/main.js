@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
       year: "2025",
-      status: "Sold"
+      status: "sold"
     },
     {
       image: "images/new-future-miika-heart.webp",
@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "24 × 32 cm",
       year: "2019",
-      status: "Sold"
+      status: "sold"
     },
     {
       image: "images/red-wolf-miika-heart.webp",
@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "14,8 x 21",
       year: "2026",
-      status: "Available"
+      status: "available"
     },
     {
       image: "images/in-memoriam-miika-heart.webp",
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "21 × 29,7 cm",
       year: "2026",
-      status: "Available"
+      status: "available"
     },
                           {
       image: "images/listen-to-the-hummingbird-miika-heart.webp",
@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "21 x 29,7 cm",
       year: "2022",
-      status: "Available"
+      status: "available"
     },
                           {
       image: "images/self-portrait-miika-heart.webp",
@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Oil on canvas board",
       dimensions: "40 x 50 cm",
       year: "2025",
-      status: "Available"
+      status: "available"
     },
                           {
       image: "images/held-you-for-a-little-while-miika-heart.webp",
@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "21 x 29,7 cm",
       year: "2026",
-      status: "Available"
+      status: "available"
     },
   ];
 
