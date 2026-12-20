@@ -1165,6 +1165,12 @@ h1 em {
     background-repeat: no-repeat;
   }
 
+  /* Use the featured painting as the page background on mobile,
+     rather than displaying it as a separate floating image. */
+  .home-page-v2 .home-feature-picture {
+    display: none;
+  }
+
   .home-page-v2 .home-feature-picture {
     height: auto;
     min-height: 0;
