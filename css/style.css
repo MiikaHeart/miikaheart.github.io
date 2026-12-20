@@ -1182,7 +1182,7 @@ h1 em {
   }
 
   .home-page-v2 .home-mobile-intro-lead {
-    margin: 0 0 9px;
+    margin: 0;
     color: var(--ink);
     font: 400 21px/1.35 var(--serif);
     letter-spacing: -.015em;
@@ -1192,26 +1192,11 @@ h1 em {
     font-weight: 400;
   }
 
-  .home-page-v2 .home-mobile-intro-description {
-    max-width: 430px;
-    margin: 0;
-    color: var(--muted);
-    font: 400 13px/1.85 var(--sans);
-  }
-
-  .home-page-v2 .home-mobile-signature {
-    display: block;
-    width: 68px;
-    height: auto;
-    margin: 10px 0 2px -2px;
-    opacity: .82;
-  }
-
   .home-page-v2 .home-mobile-portfolio-link {
     display: inline-flex;
     align-items: center;
     gap: 18px;
-    margin-top: 20px;
+    margin-top: 16px;
     padding: 0 0 8px;
     border-bottom: 1px solid var(--mauve);
     color: var(--ink);
