@@ -430,19 +430,21 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     }
 
-    try {
-      localStorage.setItem("miikaheart-language", language);
-    } catch (error) {}
   }
 
-  let savedLanguage = "en";
+  // Respect an explicit visitor choice; otherwise use the browser language.
+  let savedLanguage = null;
 
   try {
-    savedLanguage =
-      localStorage.getItem("miikaheart-language") || "en";
+    savedLanguage = localStorage.getItem("miikaheart-language-preference");
   } catch (error) {}
 
-  setLanguage(savedLanguage);
+  const browserPrefersFinnish =
+    (navigator.languages || [navigator.language || ""]).some(language =>
+      language.toLowerCase().startsWith("fi")
+    );
+
+  setLanguage(savedLanguage || (browserPrefersFinnish ? "fi" : "en"));
 
   if (languageButton) {
     languageButton.addEventListener("click", () => {
@@ -451,6 +453,10 @@ document.addEventListener("DOMContentLoaded", () => {
         document.documentElement.lang === "en" ? "fi" : "en";
 
       setLanguage(newLanguage);
+
+      try {
+        localStorage.setItem("miikaheart-language-preference", newLanguage);
+      } catch (error) {}
     });
   }
 
@@ -461,14 +467,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".site-nav");
+  const sidePanel = document.querySelector(".side-panel");
   const sidePanelBottom = document.querySelector(".side-panel-bottom");
   const mobileNavigation = window.matchMedia("(max-width: 760px)");
 
   function placeLanguageButton() {
-    if (!languageButton || !nav || !sidePanelBottom) return;
+    if (!languageButton || !sidePanel || !sidePanelBottom) return;
 
     if (mobileNavigation.matches) {
-      nav.appendChild(languageButton);
+      sidePanel.appendChild(languageButton);
     } else {
       sidePanelBottom.appendChild(languageButton);
     }
