@@ -461,6 +461,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".site-nav");
+  const sidePanelBottom = document.querySelector(".side-panel-bottom");
+  const mobileNavigation = window.matchMedia("(max-width: 760px)");
+
+  function placeLanguageButton() {
+    if (!languageButton || !nav || !sidePanelBottom) return;
+
+    if (mobileNavigation.matches) {
+      nav.appendChild(languageButton);
+    } else {
+      sidePanelBottom.appendChild(languageButton);
+    }
+  }
+
+  placeLanguageButton();
+  mobileNavigation.addEventListener("change", placeLanguageButton);
 
   if (menuButton && nav) {
 
