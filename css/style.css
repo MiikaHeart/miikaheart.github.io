@@ -2302,3 +2302,10 @@ body.lightbox-open {
     animation: none;
   }
 }
+
+
+.contact-page-v2 .contact-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
