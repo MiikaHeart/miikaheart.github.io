@@ -659,6 +659,10 @@ h1 em {
    MOBILE
 ========================================= */
 
+.home-page-v2 .home-mobile-intro {
+  display: none;
+}
+
 @media (max-width: 760px) {
 
   /* Header */
@@ -1176,6 +1180,7 @@ h1 em {
   }
 
   .home-page-v2 .home-mobile-intro {
+    display: block;
     padding: 27px 2px 18px;
     text-align: left;
     animation: appear 1.1s ease both;
