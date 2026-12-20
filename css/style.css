@@ -1199,6 +1199,14 @@ h1 em {
     font: 400 13px/1.85 var(--sans);
   }
 
+  .home-page-v2 .home-mobile-signature {
+    display: block;
+    width: 112px;
+    height: auto;
+    margin: 13px 0 2px -3px;
+    opacity: .82;
+  }
+
   .home-page-v2 .home-mobile-portfolio-link {
     display: inline-flex;
     align-items: center;
