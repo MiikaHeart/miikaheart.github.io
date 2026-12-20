@@ -1159,6 +1159,10 @@ h1 em {
     min-height: 100svh;
     margin-left: 0;
     padding: 92px 5vw 35px;
+    background-image: url("../images/bond-miika-heart.webp");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
   }
 
   .home-page-v2 .home-feature-picture {
