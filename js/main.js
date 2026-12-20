@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
       image: "images/red-wolf-miika-heart.webp",
       title: "Red wolf",
       medium: "Watercolor on paper",
-      dimensions: "14,8 x 21",
+      dimensions: "14,8 x 21 cm",
       year: "2026",
       status: "available"
     },
@@ -107,6 +107,17 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
 
+  function translateMedium(medium) {
+    if (document.documentElement.lang !== "fi") return medium;
+
+    const translations = {
+      "Watercolor on paper": "Vesiväri paperille",
+      "Oil on canvas board": "Öljyväri kangaspahville"
+    };
+
+    return translations[medium] || medium;
+  }
+
   /* =====================================
      GENERATE THE ARTWORK GALLERY
   ===================================== */
@@ -149,7 +160,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (artwork.medium) {
         const medium = document.createElement("p");
         medium.className = "artwork-medium";
-        medium.textContent = artwork.medium;
+        medium.dataset.medium = artwork.medium;
+        medium.textContent = translateMedium(artwork.medium);
         caption.appendChild(medium);
       }
 
@@ -319,7 +331,8 @@ document.addEventListener("DOMContentLoaded", () => {
       lightboxImage.src = artwork.image;
       lightboxImage.alt = artwork.title;
       lightboxTitle.textContent = artwork.title;
-      lightboxMedium.textContent = artwork.medium || "";
+      lightboxMedium.dataset.medium = artwork.medium || "";
+      lightboxMedium.textContent = translateMedium(artwork.medium || "");
       lightboxMeta.textContent = [artwork.dimensions, artwork.year].filter(Boolean).join(" · ");
       lightboxStatus.textContent =
         artwork.status === "sold"
@@ -393,6 +406,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll("[data-en][data-fi]").forEach(element => {
       element.innerHTML = element.dataset[language];
+    });
+
+    // Update artwork medium descriptions whenever the language changes.
+    document.querySelectorAll(".artwork-medium, .lightbox-medium").forEach(element => {
+      element.textContent = translateMedium(element.dataset.medium || "");
     });
 
     // Update artwork availability labels whenever the language changes.
