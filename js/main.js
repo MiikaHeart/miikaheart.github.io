@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (artwork.status === "sold") {
         const status = document.createElement("span");
         status.className = "artwork-status";
-        status.textContent = "SOLD";
+        status.textContent = document.documentElement.lang === "fi" ? "MYYTY" : "SOLD";
         caption.appendChild(status);
       }
 
@@ -182,8 +182,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (artwork.status === "sold") {
         const soldBadge = document.createElement("span");
         soldBadge.className = "artwork-sold-badge";
-        soldBadge.textContent = "SOLD";
-        soldBadge.setAttribute("aria-label", "Sold");
+        soldBadge.textContent = document.documentElement.lang === "fi" ? "MYYTY" : "SOLD";
+        soldBadge.setAttribute("aria-label", document.documentElement.lang === "fi" ? "Myyty" : "Sold");
         figure.appendChild(soldBadge);
       }
 
@@ -322,8 +322,11 @@ document.addEventListener("DOMContentLoaded", () => {
       lightboxMedium.textContent = artwork.medium || "";
       lightboxMeta.textContent = [artwork.dimensions, artwork.year].filter(Boolean).join(" · ");
       lightboxStatus.textContent =
-        artwork.status === "sold" ? "SOLD" :
-        artwork.status === "available" ? "AVAILABLE" : "";
+        artwork.status === "sold"
+          ? (document.documentElement.lang === "fi" ? "MYYTY" : "SOLD")
+          : artwork.status === "available"
+            ? (document.documentElement.lang === "fi" ? "SAATAVILLA" : "AVAILABLE")
+            : "";
 
       previousLightboxButton.disabled = galleryArtworks.length < 2;
       nextLightboxButton.disabled = galleryArtworks.length < 2;
