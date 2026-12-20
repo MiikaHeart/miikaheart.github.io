@@ -2015,3 +2015,290 @@ body.lightbox-open {
     font-size: clamp(24px, 7vw, 32px);
   }
 }
+
+
+/* =========================================
+   VERSION II — CONTACT PAGE
+========================================= */
+
+.contact-page-v2 {
+  --side-width: 246px;
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.contact-page-v2 .side-panel {
+  position: fixed;
+  z-index: 30;
+  inset: 0 auto 0 0;
+  width: var(--side-width);
+  padding: 54px 28px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--paper);
+}
+
+.contact-page-v2 .side-panel > .wordmark {
+  display: inline-block;
+  margin: 4px 0 0;
+  font-size: 13px;
+  letter-spacing: .24em;
+}
+
+.contact-page-v2 .artist-signature {
+  display: block;
+  width: 112px;
+  max-width: 72%;
+  height: auto;
+  margin: 15px 0 64px;
+  opacity: .88;
+}
+
+.contact-page-v2 .site-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.contact-page-v2 .site-nav a {
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+
+.contact-page-v2 .side-panel-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.contact-page-v2 .social-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  color: var(--mauve);
+}
+
+.contact-page-v2 .social-icon {
+  display: inline-flex;
+  width: 19px;
+  height: 19px;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-page-v2 .social-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-page-v2 .social-icon svg .icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.contact-page-v2 .language-switch {
+  justify-self: auto;
+  padding: 8px;
+  font-size: 9px;
+}
+
+.contact-page-v2 .menu-toggle {
+  display: none;
+}
+
+.contact-page-v2 .contact-stage {
+  min-height: 100vh;
+  margin-left: var(--side-width);
+  padding: 12vh 8vw 10vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(250px, .75fr);
+  align-items: center;
+  gap: clamp(55px, 9vw, 145px);
+}
+
+.contact-page-v2 .contact-intro {
+  max-width: 650px;
+  animation: appear 1s ease both;
+}
+
+.contact-page-v2 .contact-intro .eyebrow {
+  margin: 0 0 24px;
+}
+
+.contact-page-v2 .contact-intro h1 {
+  margin: 0 0 30px;
+  font: 400 clamp(48px, 5.8vw, 78px)/1.08 var(--serif);
+  letter-spacing: -.05em;
+}
+
+.contact-page-v2 .contact-intro h1 em {
+  color: var(--mauve);
+  font-weight: 400;
+}
+
+.contact-page-v2 .contact-intro-copy {
+  max-width: 470px;
+  margin: 0;
+  color: var(--muted);
+  font: 400 14px/2 var(--sans);
+}
+
+.contact-page-v2 .contact-details {
+  align-self: center;
+  padding: 28px 0 28px 34px;
+  border-left: 1px solid var(--line);
+  animation: appear 1.15s ease both;
+}
+
+.contact-page-v2 .contact-detail-label {
+  margin: 0 0 20px;
+  color: var(--mauve);
+  font: 600 8px/1.5 var(--sans);
+  letter-spacing: .22em;
+}
+
+.contact-page-v2 .contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--mauve);
+  font: 400 clamp(16px, 1.5vw, 20px)/1.5 var(--serif);
+  letter-spacing: 0;
+}
+
+.contact-page-v2 .contact-email span,
+.contact-page-v2 .contact-instagram span {
+  color: var(--mauve);
+  font: 400 13px/1 var(--sans);
+  transition: transform .2s ease;
+}
+
+.contact-page-v2 .contact-email:hover span,
+.contact-page-v2 .contact-instagram:hover span {
+  transform: translate(3px, -3px);
+}
+
+.contact-page-v2 .contact-social {
+  margin-top: 58px;
+}
+
+.contact-page-v2 .contact-social p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font: 13px/1.7 var(--serif);
+}
+
+.contact-page-v2 .contact-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+  font: 600 8px/1.5 var(--sans);
+  letter-spacing: .18em;
+}
+
+@media (max-width: 1000px) {
+  .contact-page-v2 .contact-stage {
+    padding-right: 5vw;
+    padding-left: 5vw;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 760px) {
+  .contact-page-v2 {
+    --side-width: 0px;
+  }
+
+  .contact-page-v2 .side-panel {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 72px;
+    padding: 0 6%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    background: rgba(247,245,242,.96);
+    backdrop-filter: blur(12px);
+  }
+
+  .contact-page-v2 .side-panel > .wordmark {
+    margin: 0;
+    font-size: 11px;
+  }
+
+  .contact-page-v2 .artist-signature {
+    display: none;
+  }
+
+  .contact-page-v2 .menu-toggle {
+    display: block;
+    padding: 10px 0 10px 12px;
+    font-size: 9px;
+  }
+
+  .contact-page-v2 .site-nav {
+    display: none;
+    position: absolute;
+    top: 71px;
+    left: 0;
+    right: 0;
+    padding: 25px 20px 30px;
+    gap: 20px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contact-page-v2 .site-nav.open {
+    display: flex;
+  }
+
+  .contact-page-v2 .side-panel-bottom {
+    display: none;
+  }
+
+  .contact-page-v2 .contact-stage {
+    min-height: 100svh;
+    margin-left: 0;
+    padding: 125px 7% 70px;
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 52px;
+  }
+
+  .contact-page-v2 .contact-intro h1 {
+    font-size: clamp(46px, 12vw, 64px);
+  }
+
+  .contact-page-v2 .contact-details {
+    padding: 26px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact-page-v2 .contact-social {
+    margin-top: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-page-v2 .contact-intro,
+  .contact-page-v2 .contact-details {
+    animation: none;
+  }
+}
