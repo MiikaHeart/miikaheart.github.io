@@ -1091,6 +1091,14 @@ h1 em {
 }
 
 @media (max-width: 760px) {
+  .side-panel > .language-switch {
+    display: block;
+    flex: 0 0 auto;
+    padding: 10px 0 10px 12px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
   .home-page-v2 {
     --side-width: 0px;
   }
