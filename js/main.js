@@ -12,60 +12,131 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "Can't Go Back",
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
-      year: "2025"
+      year: "2025",
+      status: "available"
     },
     {
       image: "images/bond-miika-heart.webp",
       title: "Bond",
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
-      year: "2026"
+      year: "2026",
+      status: "available"
     },
     {
       image: "images/mother-miika-heart.webp",
       title: "Mother",
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
-      year: "2025"
+      year: "2025",
+      status: "sold"
     },
     {
       image: "images/new-future-miika-heart.webp",
       title: "New Future",
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
-      year: "2026"
+      year: "2026",
+      status: "available"
     },
     {
       image: "images/That's-how-the-light-gets-in-miika-heart.webp",
       title: "That's How the Light Gets In",
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
-      year: "2026"
+      year: "2026",
+      status: "available"
     },
     {
       image: "images/the-weight-of-it-all-miika-heart.webp",
       title: "The Weight of It All",
       medium: "Watercolor on paper",
       dimensions: "24 × 32 cm",
-      year: "2019"
-    }
+      year: "2019",
+      status: "sold"
+    },
+    {
+      image: "images/red-wolf-miika-heart.webp",
+      title: "Red wolf",
+      medium: "Watercolor on paper",
+      dimensions: "14,8 x 21 cm",
+      year: "2026",
+      status: "available"
+    },
+    {
+      image: "images/in-memoriam-miika-heart.webp",
+      title: "In memoriam",
+      medium: "Watercolor on paper",
+      dimensions: "21 × 29,7 cm",
+      year: "2026",
+      status: "available"
+    },
+                          {
+      image: "images/listen-to-the-hummingbird-miika-heart.webp",
+      title: "Listen to the hummingbird",
+      medium: "Watercolor on paper",
+      dimensions: "21 x 29,7 cm",
+      year: "2022",
+      status: "available"
+                            
+    },
+                          {
+      image: "images/self-portrait-miika-heart.webp",
+      title: "Self-portrait",
+      medium: "Oil on canvas board",
+      dimensions: "24 x 30 cm",
+      year: "2025",
+      status: "not-for-sale"
+    },
+                          {
+      image: "images/moment-in-time-miika-heart.webp",
+      title: "Moment in time",
+      medium: "Oil on canvas board",
+      dimensions: "40 x 50 cm",
+      year: "2025",
+      status: "available"
+    },
+                          {
+      image: "images/held-you-for-a-little-while-miika-heart.webp",
+      title: "Held you for a little while",
+      medium: "Watercolor on paper",
+      dimensions: "21 x 29,7 cm",
+      year: "2026",
+      status: "available"
+    },
   ];
 
+
+  function translateMedium(medium) {
+    if (document.documentElement.lang !== "fi") return medium;
+
+    const translations = {
+      "Watercolor on paper": "Vesiväri paperille",
+      "Oil on canvas board": "Öljyväri kangaspahville"
+    };
+
+    return translations[medium] || medium;
+  }
 
   /* =====================================
      GENERATE THE ARTWORK GALLERY
   ===================================== */
 
   const gallery = document.querySelector(".artwork-gallery");
+  const galleryArtworks = document.body.dataset.galleryFilter === "available"
+    ? artworks.filter(artwork => artwork.status === "available")
+    : artworks;
 
   if (gallery) {
 
     gallery.replaceChildren();
 
-    artworks.forEach((artwork, index) => {
+    galleryArtworks.forEach((artwork, index) => {
 
       const figure = document.createElement("figure");
       figure.className = "artwork";
+      figure.dataset.artworkIndex = String(index);
+      figure.dataset.status = artwork.status || "not-for-sale";
 
       const image = document.createElement("img");
       image.src = artwork.image;
@@ -89,7 +160,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (artwork.medium) {
         const medium = document.createElement("p");
         medium.className = "artwork-medium";
-        medium.textContent = artwork.medium;
+        medium.dataset.medium = artwork.medium;
+        medium.textContent = translateMedium(artwork.medium);
         caption.appendChild(medium);
       }
 
@@ -110,7 +182,23 @@ document.addEventListener("DOMContentLoaded", () => {
         caption.appendChild(meta);
       }
 
+      if (artwork.status === "sold") {
+        const status = document.createElement("span");
+        status.className = "artwork-status";
+        status.textContent = document.documentElement.lang === "fi" ? "MYYTY" : "SOLD";
+        caption.appendChild(status);
+      }
+
       figure.appendChild(image);
+
+      if (artwork.status === "sold") {
+        const soldBadge = document.createElement("span");
+        soldBadge.className = "artwork-sold-badge";
+        soldBadge.textContent = document.documentElement.lang === "fi" ? "MYYTY" : "SOLD";
+        soldBadge.setAttribute("aria-label", document.documentElement.lang === "fi" ? "Myyty" : "Sold");
+        figure.appendChild(soldBadge);
+      }
+
       figure.appendChild(caption);
       gallery.appendChild(figure);
 
@@ -118,6 +206,193 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
+
+  /* =====================================
+     FOUR-COLUMN MASONRY PLACEMENT
+     The first four artworks form the first visual row.
+     Later artworks fill the currently shortest column.
+     Every gap is controlled by the same CSS gap value.
+  ===================================== */
+
+  if (gallery) {
+    const items = Array.from(gallery.querySelectorAll(".artwork"));
+    let lastGalleryWidth = 0;
+    let resizeTimer;
+
+    const waitForImages = Promise.all(items.map(item => {
+      const image = item.querySelector("img");
+      image.loading = "eager";
+
+      if (image.complete) return Promise.resolve();
+
+      return new Promise(resolve => {
+        image.addEventListener("load", resolve, { once: true });
+        image.addEventListener("error", resolve, { once: true });
+      });
+    }));
+
+    function getColumnCount() {
+      if (window.matchMedia("(max-width: 760px)").matches) return 2;
+      if (window.matchMedia("(max-width: 1100px)").matches) return 3;
+      return 4;
+    }
+
+    function buildMasonry() {
+      const galleryWidth = gallery.clientWidth;
+      if (!galleryWidth) return;
+
+      lastGalleryWidth = galleryWidth;
+      gallery.replaceChildren();
+
+      const columns = Array.from({ length: getColumnCount() }, () => {
+        const element = document.createElement("div");
+        element.className = "artwork-column";
+        gallery.appendChild(element);
+        return element;
+      });
+
+      items.forEach((item, index) => {
+        let targetColumn;
+
+        // Place the first four paintings side by side.
+        if (index < columns.length) {
+          targetColumn = columns[index];
+        } else {
+          // Measure the real rendered column height, rather than estimating it.
+          targetColumn = columns.reduce((shortest, column) =>
+            column.getBoundingClientRect().height <
+            shortest.getBoundingClientRect().height ? column : shortest
+          );
+        }
+
+        targetColumn.appendChild(item);
+      });
+    }
+
+    waitForImages.then(() => {
+      buildMasonry();
+
+      // Rebuild when the gallery width changes so proportions and columns
+      // remain correct after resizing or rotating a device.
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (Math.abs(gallery.clientWidth - lastGalleryWidth) > 1) {
+            buildMasonry();
+          }
+        }, 180);
+      });
+    });
+  }
+
+
+  /* =====================================
+     ARTWORK LIGHTBOX / POP-OUT
+  ===================================== */
+
+  if (gallery) {
+    let activeArtworkIndex = 0;
+    let lastFocusedElement = null;
+
+    const lightbox = document.createElement("div");
+    lightbox.className = "artwork-lightbox";
+    lightbox.setAttribute("aria-hidden", "true");
+    lightbox.innerHTML = `
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <section class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Artwork details">
+        <button class="lightbox-close" type="button" aria-label="Close artwork details">&times;</button>
+        <button class="lightbox-nav lightbox-previous" type="button" aria-label="Previous artwork">&#8592;</button>
+        <div class="lightbox-image-wrap"><img class="lightbox-image" src="" alt=""></div>
+        <div class="lightbox-details">
+          <p class="lightbox-eyebrow">MIIKA HEART</p>
+          <h2 class="lightbox-title"></h2>
+          <p class="lightbox-medium"></p>
+          <p class="lightbox-meta"></p>
+          <p class="lightbox-status"></p>
+        </div>
+        <button class="lightbox-nav lightbox-next" type="button" aria-label="Next artwork">&#8594;</button>
+      </section>
+    `;
+    document.body.appendChild(lightbox);
+
+    const lightboxImage = lightbox.querySelector(".lightbox-image");
+    const lightboxTitle = lightbox.querySelector(".lightbox-title");
+    const lightboxMedium = lightbox.querySelector(".lightbox-medium");
+    const lightboxMeta = lightbox.querySelector(".lightbox-meta");
+    const lightboxStatus = lightbox.querySelector(".lightbox-status");
+    const closeLightboxButton = lightbox.querySelector(".lightbox-close");
+    const previousLightboxButton = lightbox.querySelector(".lightbox-previous");
+    const nextLightboxButton = lightbox.querySelector(".lightbox-next");
+
+    function showArtwork(index) {
+      activeArtworkIndex = (index + galleryArtworks.length) % galleryArtworks.length;
+      const artwork = galleryArtworks[activeArtworkIndex];
+
+      lightboxImage.src = artwork.image;
+      lightboxImage.alt = artwork.title;
+      lightboxTitle.textContent = artwork.title;
+      lightboxMedium.dataset.medium = artwork.medium || "";
+      lightboxMedium.textContent = translateMedium(artwork.medium || "");
+      lightboxMeta.textContent = [artwork.dimensions, artwork.year].filter(Boolean).join(" · ");
+      lightboxStatus.textContent =
+        artwork.status === "sold"
+          ? (document.documentElement.lang === "fi" ? "MYYTY" : "SOLD")
+          : artwork.status === "available"
+            ? (document.documentElement.lang === "fi" ? "SAATAVILLA" : "AVAILABLE")
+            : "";
+
+      previousLightboxButton.disabled = galleryArtworks.length < 2;
+      nextLightboxButton.disabled = galleryArtworks.length < 2;
+    }
+
+    function openLightbox(index) {
+      lastFocusedElement = document.activeElement;
+      showArtwork(index);
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.classList.add("lightbox-open");
+      closeLightboxButton.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lightbox-open");
+      lightboxImage.removeAttribute("src");
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    gallery.addEventListener("click", event => {
+      const figure = event.target.closest(".artwork");
+      if (!figure) return;
+      const index = Number(figure.dataset.artworkIndex);
+      if (Number.isInteger(index)) openLightbox(index);
+    });
+
+    gallery.querySelectorAll(".artwork img").forEach(image => {
+      image.tabIndex = 0;
+      image.setAttribute("role", "button");
+      image.setAttribute("aria-label", `View ${image.alt} artwork details`);
+      image.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          image.closest(".artwork").click();
+        }
+      });
+    });
+
+    closeLightboxButton.addEventListener("click", closeLightbox);
+    lightbox.querySelector("[data-lightbox-close]").addEventListener("click", closeLightbox);
+    previousLightboxButton.addEventListener("click", () => showArtwork(activeArtworkIndex - 1));
+    nextLightboxButton.addEventListener("click", () => showArtwork(activeArtworkIndex + 1));
+
+    document.addEventListener("keydown", event => {
+      if (!lightbox.classList.contains("is-open")) return;
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") showArtwork(activeArtworkIndex - 1);
+      if (event.key === "ArrowRight") showArtwork(activeArtworkIndex + 1);
+    });
+  }
 
   /* =====================================
      LANGUAGE SWITCHING
@@ -131,6 +406,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll("[data-en][data-fi]").forEach(element => {
       element.innerHTML = element.dataset[language];
+    });
+
+    // Update artwork medium descriptions whenever the language changes.
+    document.querySelectorAll(".artwork-medium, .lightbox-medium").forEach(element => {
+      element.textContent = translateMedium(element.dataset.medium || "");
+    });
+
+    // Update artwork availability labels whenever the language changes.
+    document.querySelectorAll(".artwork-sold-badge").forEach(element => {
+      element.textContent = language === "fi" ? "MYYTY" : "SOLD";
+      element.setAttribute("aria-label", language === "fi" ? "Myyty" : "Sold");
+    });
+
+    document.querySelectorAll(".artwork-status").forEach(element => {
+      element.textContent = language === "fi" ? "MYYTY" : "SOLD";
     });
 
     if (languageButton) {
@@ -215,7 +505,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const previousButton = document.querySelector(".gallery-prev");
   const nextButton = document.querySelector(".gallery-next");
 
-  if (!gallery || !viewport || !previousButton || !nextButton) {
+  if (!gallery || !viewport) {
     return;
   }
 
@@ -248,10 +538,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateControls() {
 
-    previousButton.disabled = currentIndex === 0;
+    if (previousButton) previousButton.disabled = currentIndex === 0;
 
-    nextButton.disabled =
-      currentIndex === artworkItems.length - 1;
+    if (nextButton) {
+      nextButton.disabled = currentIndex === artworkItems.length - 1;
+    }
 
   }
 
@@ -273,13 +564,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  previousButton.addEventListener("click", () => {
-    goToArtwork(currentIndex - 1);
-  });
+  if (previousButton) {
+    previousButton.addEventListener("click", () => {
+      goToArtwork(currentIndex - 1);
+    });
+  }
 
-  nextButton.addEventListener("click", () => {
-    goToArtwork(currentIndex + 1);
-  });
+  if (nextButton) {
+    nextButton.addEventListener("click", () => {
+      goToArtwork(currentIndex + 1);
+    });
+  }
 
 
   /* Keyboard navigation */
