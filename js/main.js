@@ -395,6 +395,16 @@ document.addEventListener("DOMContentLoaded", () => {
       element.innerHTML = element.dataset[language];
     });
 
+    // Update artwork availability labels whenever the language changes.
+    document.querySelectorAll(".artwork-sold-badge").forEach(element => {
+      element.textContent = language === "fi" ? "MYYTY" : "SOLD";
+      element.setAttribute("aria-label", language === "fi" ? "Myyty" : "Sold");
+    });
+
+    document.querySelectorAll(".artwork-status").forEach(element => {
+      element.textContent = language === "fi" ? "MYYTY" : "SOLD";
+    });
+
     if (languageButton) {
       languageButton.setAttribute(
         "aria-label",
