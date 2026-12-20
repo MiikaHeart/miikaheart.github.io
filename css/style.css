@@ -99,6 +99,7 @@ button {
 .site-nav a {
   padding: 10px 0;
   position: relative;
+  font-size: 10px;
 }
 
 .site-nav a::after {
@@ -982,7 +983,7 @@ h1 em {
 }
 
 .home-page-v2 .site-nav a {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: .2em;
 }
 
@@ -1111,7 +1112,7 @@ h1 em {
   .home-page-v2 .menu-toggle {
     display: block;
     padding: 10px 0 10px 12px;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .home-page-v2 .site-nav {
@@ -1207,7 +1208,7 @@ h1 em {
 }
 
 .portfolio-page-v2 .site-nav a {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: .2em;
 }
 
@@ -1385,7 +1386,7 @@ h1 em {
   .portfolio-page-v2 .menu-toggle {
     display: block;
     padding: 10px 0 10px 12px;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .portfolio-page-v2 .site-nav {
