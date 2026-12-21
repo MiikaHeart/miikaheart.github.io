@@ -2191,11 +2191,50 @@ body.lightbox-open {
 .contact-page-v2 .contact-stage {
   min-height: 100vh;
   margin-left: var(--side-width);
-  padding: 12vh 8vw 10vh;
+  padding: 9vh 8vw;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(250px, .75fr);
+  grid-template-rows: auto auto;
+  align-content: center;
   align-items: center;
-  gap: clamp(55px, 9vw, 145px);
+  column-gap: clamp(55px, 9vw, 145px);
+  row-gap: 30px;
+}
+
+.contact-page-v2 .contact-intro {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.contact-page-v2 .contact-details {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.contact-page-v2 .contact-newsletter {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-page-v2 .contact-newsletter-inner {
+  padding: 26px 0 0;
+}
+
+.contact-page-v2 .contact-newsletter .eyebrow {
+  margin-bottom: 10px;
+}
+
+.contact-page-v2 .contact-newsletter h2 {
+  margin-bottom: 10px;
+  font-size: clamp(32px, 3.2vw, 42px);
+}
+
+.contact-page-v2 .contact-newsletter-copy {
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .contact-page-v2 .contact-intro {
@@ -2344,13 +2383,28 @@ body.lightbox-open {
   }
 
   .contact-page-v2 .contact-stage {
-    min-height: 100svh;
+    min-height: 0;
     margin-left: 0;
-    padding: 125px 7% 70px;
-    grid-template-columns: 1fr;
-    align-content: center;
-    gap: 52px;
+    padding: 108px 7% 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 38px;
   }
+
+  .contact-page-v2 .contact-intro { order: 1; }
+
+  .contact-page-v2 .contact-newsletter {
+    order: 2;
+    margin: 0;
+    padding: 0;
+  }
+
+  .contact-page-v2 .contact-newsletter-inner {
+    padding-top: 28px;
+  }
+
+  .contact-page-v2 .contact-details { order: 3; }
 
   .contact-page-v2 .contact-intro h1 {
     font-size: clamp(46px, 12vw, 64px);
