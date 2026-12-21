@@ -408,6 +408,11 @@ document.addEventListener("DOMContentLoaded", () => {
       element.innerHTML = element.dataset[language];
     });
 
+    // Translate the MailerLite email field placeholder as well.
+    document.querySelectorAll("[data-placeholder-en][data-placeholder-fi]").forEach(element => {
+      element.placeholder = element.dataset["placeholder" + (language === "fi" ? "Fi" : "En")];
+    });
+
     // Update artwork medium descriptions whenever the language changes.
     document.querySelectorAll(".artwork-medium, .lightbox-medium").forEach(element => {
       element.textContent = translateMedium(element.dataset.medium || "");
