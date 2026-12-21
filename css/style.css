@@ -2437,13 +2437,6 @@ body.lightbox-open {
     object-fit: contain;
   }
 
-  .home-mobile-work span {
-    display: block;
-    margin-top: 11px;
-    color: var(--ink);
-    font: 400 15px/1.4 var(--serif);
-  }
-
   .home-mobile-all-works {
     display: inline-flex;
     align-items: center;
