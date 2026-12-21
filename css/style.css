@@ -2134,7 +2134,7 @@ body.lightbox-open {
 }
 
 .contact-page-v2 .site-nav a {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: .2em;
 }
 
@@ -2518,4 +2518,14 @@ body.lightbox-open {
   .contact-page-v2 .contact-newsletter-inner {
     padding-top: 52px;
   }
+}
+
+
+/* CONTACT PAGE — MATCH NEWSLETTER FORM TO THE PAGE BACKGROUND */
+.contact-page-v2 .ml-form-embedContainer,
+.contact-page-v2 .ml-form-embedWrapper,
+.contact-page-v2 .ml-form-embedBody,
+.contact-page-v2 .ml-form-embedContent {
+  background: var(--paper) !important;
+  box-shadow: none !important;
 }
