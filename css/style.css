@@ -2860,3 +2860,102 @@ body.lightbox-open {
     padding-top: 24px;
   }
 }
+
+
+/* MAILERLITE INLINE FORM — MATCH THE CONTACT PAGE */
+.contact-page-v2 #mlb2-50218504,
+.contact-page-v2 #mlb2-50218504 .ml-form-embedWrapper,
+.contact-page-v2 #mlb2-50218504 .ml-form-embedBody {
+  width: 100%;
+  max-width: 100%;
+  background: transparent !important;
+  border: 0;
+  box-shadow: none !important;
+}
+
+.contact-page-v2 #mlb2-50218504 .ml-form-embedBody {
+  padding: 0 !important;
+}
+
+.contact-page-v2 #mlb2-50218504 .ml-form-horizontalRow {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+}
+
+.contact-page-v2 #mlb2-50218504 .ml-input-horizontal {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.contact-page-v2 #mlb2-50218504 .ml-button-horizontal {
+  flex: 0 0 125px;
+}
+
+.contact-page-v2 #mlb2-50218504 input[type="email"] {
+  min-height: 44px;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+  background: #fff !important;
+  color: var(--ink) !important;
+  font: 400 13px var(--sans) !important;
+  padding: 10px 12px !important;
+}
+
+.contact-page-v2 #mlb2-50218504 .ml-button-horizontal button {
+  min-height: 44px;
+  border: 1px solid var(--ink) !important;
+  border-radius: 2px !important;
+  background: var(--ink) !important;
+  color: #fff !important;
+  font: 400 11px var(--sans) !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  padding: 10px 14px !important;
+  width: 100% !important;
+}
+
+.contact-page-v2 #mlb2-50218504 .ml-button-horizontal button:hover {
+  background: var(--mauve) !important;
+  border-color: var(--mauve) !important;
+}
+
+.contact-page-v2 #mlb2-50218504 .ml-form-embedPermissionsContent {
+  margin: 10px 0 0 !important;
+}
+
+.contact-page-v2 #mlb2-50218504 .ml-form-embedPermissionsContent p {
+  margin: 0 !important;
+  color: var(--muted) !important;
+  font: 400 10px/1.6 var(--sans) !important;
+  text-align: left !important;
+}
+
+.contact-page-v2 #mlb2-50218504 .ml-form-successBody {
+  padding: 8px 0 !important;
+  background: transparent !important;
+}
+
+.contact-page-v2 #mlb2-50218504 .ml-form-successContent h4 {
+  color: var(--ink) !important;
+  font: 400 26px/1.2 var(--serif) !important;
+  text-align: left !important;
+}
+
+.contact-page-v2 #mlb2-50218504 .ml-form-successContent p {
+  color: var(--muted) !important;
+  font: 400 13px/1.7 var(--sans) !important;
+  text-align: left !important;
+}
+
+@media (max-width: 650px) {
+  .contact-page-v2 #mlb2-50218504 .ml-form-horizontalRow {
+    display: block;
+  }
+
+  .contact-page-v2 #mlb2-50218504 .ml-button-horizontal {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
