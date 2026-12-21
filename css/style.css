@@ -2959,3 +2959,153 @@ body.lightbox-open {
     margin-top: 10px;
   }
 }
+
+
+/* SHARED NEWSLETTER FOOTER — CENTERED ON EVERY PAGE */
+.site-newsletter {
+  display: block;
+  width: auto;
+  margin: 0 0 0 var(--side-width);
+  padding: clamp(34px, 5vh, 58px) 8vw 6vh;
+  background: var(--paper);
+}
+.site-newsletter .contact-newsletter-inner {
+  width: min(100%, 760px);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.site-newsletter .eyebrow {
+  margin: 0 0 12px;
+}
+.site-newsletter h2 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font: 400 clamp(34px, 3.8vw, 46px)/1.12 var(--serif);
+  letter-spacing: -.04em;
+}
+.site-newsletter h2 em {
+  color: var(--mauve);
+  font-weight: 400;
+}
+.site-newsletter .contact-newsletter-copy {
+  max-width: 430px;
+  margin: 0 auto 20px;
+  color: var(--muted);
+  font: 400 13px/1.8 var(--sans);
+}
+.site-newsletter #mlb2-50218504,
+.site-newsletter #mlb2-50218504 .ml-form-embedWrapper,
+.site-newsletter #mlb2-50218504 .ml-form-embedBody {
+  width: 100%;
+  max-width: 100%;
+  background: transparent !important;
+  border: 0;
+  box-shadow: none !important;
+}
+.site-newsletter #mlb2-50218504 .ml-form-embedBody {
+  padding: 0 !important;
+}
+.site-newsletter #mlb2-50218504 .ml-form-horizontalRow {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  text-align: left;
+}
+.site-newsletter #mlb2-50218504 .ml-input-horizontal {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.site-newsletter #mlb2-50218504 .ml-button-horizontal {
+  flex: 0 0 125px;
+}
+.site-newsletter #mlb2-50218504 input[type="email"] {
+  min-height: 44px;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
+  background: #fff !important;
+  color: var(--ink) !important;
+  font: 400 13px var(--sans) !important;
+  padding: 10px 12px !important;
+}
+.site-newsletter #mlb2-50218504 .ml-button-horizontal button {
+  width: 100% !important;
+  min-height: 44px;
+  border: 1px solid var(--ink) !important;
+  border-radius: 2px !important;
+  background: var(--ink) !important;
+  color: #fff !important;
+  font: 400 11px var(--sans) !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  padding: 10px 14px !important;
+}
+.site-newsletter #mlb2-50218504 .ml-button-horizontal button:hover {
+  background: var(--mauve) !important;
+  border-color: var(--mauve) !important;
+}
+.site-newsletter #mlb2-50218504 .ml-form-embedPermissionsContent {
+  margin: 10px auto 0 !important;
+  max-width: 430px;
+}
+.site-newsletter #mlb2-50218504 .ml-form-embedPermissionsContent p {
+  margin: 0 !important;
+  color: var(--muted) !important;
+  font: 400 10px/1.6 var(--sans) !important;
+  text-align: center !important;
+}
+.site-newsletter #mlb2-50218504 .ml-form-successBody {
+  padding: 8px 0 !important;
+  background: transparent !important;
+}
+.site-newsletter #mlb2-50218504 .ml-form-successContent h4 {
+  color: var(--ink) !important;
+  font: 400 26px/1.2 var(--serif) !important;
+  text-align: center !important;
+}
+.site-newsletter #mlb2-50218504 .ml-form-successContent p {
+  color: var(--muted) !important;
+  font: 400 13px/1.7 var(--sans) !important;
+  text-align: center !important;
+}
+.contact-page-v2 > .site-newsletter {
+  margin-left: var(--side-width);
+  padding: clamp(34px, 5vh, 58px) 8vw 6vh;
+}
+.contact-page-v2 > .site-newsletter .contact-newsletter-inner {
+  width: min(100%, 760px);
+  max-width: 760px;
+  margin: 0 auto;
+  padding-top: 28px;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .site-newsletter {
+    margin: 0;
+    padding: 32px 7% 52px;
+  }
+  .site-newsletter .contact-newsletter-inner {
+    width: 100%;
+    max-width: 560px;
+    padding-top: 26px;
+  }
+  .site-newsletter h2 {
+    font-size: clamp(34px, 9vw, 42px);
+  }
+  .site-newsletter #mlb2-50218504 .ml-form-horizontalRow {
+    display: block;
+  }
+  .site-newsletter #mlb2-50218504 .ml-button-horizontal {
+    width: 100%;
+    margin-top: 10px;
+  }
+  .contact-page-v2 > .site-newsletter {
+    margin: 0;
+    padding: 32px 7% 52px;
+  }
+}
