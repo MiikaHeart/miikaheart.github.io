@@ -3154,3 +3154,104 @@ body.lightbox-open {
     flex: 0 0 auto !important;
   }
 }
+
+
+/* PRIVACY POLICY PAGE */
+.privacy-page {
+  background: var(--paper);
+}
+.privacy-stage {
+  width: min(100% - 12vw, 900px);
+  margin-left: calc(var(--side-width) + 6vw);
+  padding: clamp(90px, 13vh, 150px) 0 70px;
+  color: var(--ink);
+}
+.privacy-heading {
+  margin-bottom: 48px;
+}
+.privacy-heading .eyebrow {
+  margin: 0 0 18px;
+}
+.privacy-heading h1 {
+  margin: 0;
+  font: 400 clamp(42px, 5vw, 66px)/1.08 var(--serif);
+  letter-spacing: -.04em;
+}
+.privacy-heading h1 em {
+  color: var(--mauve);
+  font-weight: 400;
+}
+.privacy-updated {
+  margin-top: 18px;
+  color: var(--muted);
+  font: 400 11px/1.6 var(--sans);
+  letter-spacing: .06em;
+}
+.privacy-content {
+  max-width: 760px;
+}
+.privacy-content section {
+  padding: 25px 0;
+  border-top: 1px solid var(--line);
+}
+.privacy-content h2 {
+  margin: 0 0 12px;
+  font: 400 25px/1.25 var(--serif);
+}
+.privacy-content p,
+.privacy-content li {
+  color: var(--muted);
+  font: 400 13px/1.85 var(--sans);
+}
+.privacy-content p {
+  margin: 0 0 10px;
+}
+.privacy-content ul {
+  margin: 8px 0 12px;
+  padding-left: 20px;
+}
+.privacy-content a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--mauve);
+  text-underline-offset: 3px;
+}
+.privacy-content a:hover {
+  color: var(--mauve);
+}
+.site-footer {
+  margin-left: var(--side-width);
+  padding: 18px 8vw 28px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.site-footer a {
+  color: var(--muted);
+  font: 400 10px/1.6 var(--sans);
+  letter-spacing: .12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.site-footer a:hover {
+  color: var(--ink);
+}
+.privacy-page > .site-newsletter {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .privacy-stage {
+    width: auto;
+    margin: 0;
+    padding: 112px 7% 55px;
+  }
+  .privacy-heading {
+    margin-bottom: 35px;
+  }
+  .privacy-content section {
+    padding: 22px 0;
+  }
+  .site-footer {
+    margin: 0;
+    padding: 18px 7% 26px;
+  }
+}
