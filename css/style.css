@@ -2829,3 +2829,34 @@ body.lightbox-open {
     font-size: clamp(34px, 9vw, 42px);
   }
 }
+
+
+/* COMPACT NEWSLETTER FOOTER — FORM ONLY */
+.contact-page-v2 > .contact-newsletter {
+  padding-top: 0;
+  padding-bottom: 6vh;
+}
+
+.contact-page-v2 > .contact-newsletter .contact-newsletter-inner {
+  width: min(100%, 520px);
+  max-width: 520px;
+  padding-top: 24px;
+}
+
+.contact-page-v2 > .contact-newsletter .ml-embedded {
+  width: 100%;
+  max-width: 520px;
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .contact-page-v2 > .contact-newsletter {
+    padding-bottom: 52px;
+  }
+
+  .contact-page-v2 > .contact-newsletter .contact-newsletter-inner {
+    width: 100%;
+    max-width: 560px;
+    padding-top: 24px;
+  }
+}
