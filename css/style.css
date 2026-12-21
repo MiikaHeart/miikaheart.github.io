@@ -2460,3 +2460,62 @@ body.lightbox-open {
     transform: translateX(4px);
   }
 }
+
+
+/* =========================================
+   CONTACT PAGE — MAILERLITE NEWSLETTER
+========================================= */
+
+.contact-page-v2 .contact-newsletter {
+  margin-left: var(--side-width);
+  padding: 0 8vw 12vh;
+  background: var(--paper);
+}
+
+.contact-page-v2 .contact-newsletter-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 7vh 0 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.contact-page-v2 .contact-newsletter .eyebrow {
+  margin: 0 0 18px;
+}
+
+.contact-page-v2 .contact-newsletter h2 {
+  margin: 0 0 18px;
+  color: var(--ink);
+  font: 400 clamp(38px, 4.5vw, 58px)/1.12 var(--serif);
+  letter-spacing: -.04em;
+}
+
+.contact-page-v2 .contact-newsletter h2 em {
+  color: var(--mauve);
+  font-weight: 400;
+}
+
+.contact-page-v2 .contact-newsletter-copy {
+  max-width: 470px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+  font: 400 14px/1.9 var(--sans);
+}
+
+.contact-page-v2 .contact-newsletter .ml-embedded {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .contact-page-v2 .contact-newsletter {
+    margin-left: 0;
+    padding: 0 7% 70px;
+  }
+
+  .contact-page-v2 .contact-newsletter-inner {
+    padding-top: 52px;
+  }
+}
