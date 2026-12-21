@@ -3109,3 +3109,48 @@ body.lightbox-open {
     padding: 32px 7% 52px;
   }
 }
+
+
+/* NEWSLETTER FORM — WIDER EMAIL FIELD, TIGHTER GAP, CENTERED GROUP */
+.site-newsletter #mlb2-50218504 .ml-form-horizontalRow {
+  width: min(100%, 470px) !important;
+  max-width: 470px !important;
+  justify-content: center;
+  align-items: stretch;
+  gap: 6px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.site-newsletter #mlb2-50218504 .ml-input-horizontal,
+.site-newsletter #mlb2-50218504 .horizontal-fields,
+.site-newsletter #mlb2-50218504 .ml-field-group {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.site-newsletter #mlb2-50218504 .ml-input-horizontal {
+  flex: 1 1 0% !important;
+}
+.site-newsletter #mlb2-50218504 input[type="email"] {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.site-newsletter #mlb2-50218504 .ml-button-horizontal {
+  flex: 0 0 125px !important;
+  width: 125px !important;
+}
+@media (max-width: 650px) {
+  .site-newsletter #mlb2-50218504 .ml-form-horizontalRow {
+    width: 100% !important;
+    max-width: 430px !important;
+    gap: 0 !important;
+  }
+  .site-newsletter #mlb2-50218504 .ml-input-horizontal {
+    width: 100% !important;
+  }
+  .site-newsletter #mlb2-50218504 .ml-button-horizontal {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+  }
+}
