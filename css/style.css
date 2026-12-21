@@ -2613,3 +2613,97 @@ body.lightbox-open {
     padding-top: 28px;
   }
 }
+
+
+/* CONTACT PAGE — NEWSLETTER AT THE LOWER RIGHT */
+.contact-page-v2 .contact-stage {
+  grid-template-columns: minmax(0, 1.15fr) minmax(270px, .75fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: clamp(55px, 8vw, 125px);
+  row-gap: clamp(42px, 6vh, 68px);
+}
+
+.contact-page-v2 .contact-intro {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.contact-page-v2 .contact-details {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.contact-page-v2 .contact-stage > .contact-newsletter {
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.contact-page-v2 .contact-stage > .contact-newsletter .contact-newsletter-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+.contact-page-v2 .contact-stage > .contact-newsletter .eyebrow {
+  margin: 0 0 12px;
+}
+
+.contact-page-v2 .contact-stage > .contact-newsletter h2 {
+  margin: 0 0 12px;
+  font-size: clamp(34px, 3.4vw, 44px);
+}
+
+.contact-page-v2 .contact-stage > .contact-newsletter .contact-newsletter-copy {
+  max-width: 430px;
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.contact-page-v2 .contact-stage > .contact-newsletter .ml-embedded {
+  width: 100%;
+  max-width: 520px;
+  margin: 0;
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .contact-page-v2 .contact-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 38px;
+  }
+
+  .contact-page-v2 .contact-intro { order: 1; }
+
+  .contact-page-v2 .contact-stage > .contact-details {
+    order: 2;
+    width: 100%;
+  }
+
+  .contact-page-v2 .contact-stage > .contact-newsletter {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .contact-page-v2 .contact-stage > .contact-newsletter .contact-newsletter-inner {
+    padding-top: 28px;
+  }
+
+  .contact-page-v2 .contact-stage > .contact-newsletter h2 {
+    font-size: clamp(34px, 9vw, 42px);
+  }
+}
