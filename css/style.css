@@ -2583,3 +2583,33 @@ body.lightbox-open {
   background: var(--paper) !important;
   box-shadow: none !important;
 }
+
+
+/* CONTACT NEWSLETTER — OVERRIDE THE ORIGINAL FULL-WIDTH SECTION RULES */
+.contact-page-v2 .contact-stage > .contact-newsletter {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-page-v2 .contact-stage > .contact-newsletter .contact-newsletter-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 26px 0 0;
+}
+
+@media (max-width: 760px) {
+  .contact-page-v2 .contact-stage > .contact-newsletter {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .contact-page-v2 .contact-stage > .contact-newsletter .contact-newsletter-inner {
+    width: 100%;
+    max-width: none;
+    padding-top: 28px;
+  }
+}
