@@ -214,13 +214,6 @@ document.addEventListener("DOMContentLoaded", () => {
         soldBadge.textContent = document.documentElement.lang === "fi" ? "MYYTY" : "SOLD";
         soldBadge.setAttribute("aria-label", document.documentElement.lang === "fi" ? "Myyty" : "Sold");
         figure.appendChild(soldBadge);
-      } else if (artwork.status === "available" && document.body.dataset.galleryFilter !== "available") {
-        const availableBadge = document.createElement("a");
-        availableBadge.className = "artwork-available-badge";
-        availableBadge.href = "available-works.html#artwork-" + artwork.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-        availableBadge.textContent = document.documentElement.lang === "fi" ? "SAATAVILLA" : "AVAILABLE";
-        availableBadge.setAttribute("aria-label", (document.documentElement.lang === "fi" ? "Saatavilla oleva teos: " : "Available artwork: ") + artwork.title);
-        figure.appendChild(availableBadge);
       }
 
       figure.appendChild(caption);
@@ -333,7 +326,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <p class="lightbox-medium"></p>
           <p class="lightbox-meta"></p>
           <p class="lightbox-price"></p>
-          <p class="lightbox-status"></p>
+          <a class="lightbox-status lightbox-available-link"></a>
         </div>
         <button class="lightbox-nav lightbox-next" type="button" aria-label="Next artwork">&#8594;</button>
       </section>
@@ -367,6 +360,15 @@ document.addEventListener("DOMContentLoaded", () => {
           : artwork.status === "available"
             ? (document.documentElement.lang === "fi" ? "SAATAVILLA" : "AVAILABLE")
             : "";
+
+      const availableLink = artwork.status === "available" && document.body.dataset.galleryFilter !== "available";
+      lightboxStatus.classList.toggle("is-link", availableLink);
+      lightboxStatus.removeAttribute("href");
+      lightboxStatus.removeAttribute("aria-label");
+      if (availableLink) {
+        lightboxStatus.href = "available-works.html#artwork-" + artwork.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        lightboxStatus.setAttribute("aria-label", (document.documentElement.lang === "fi" ? "Siirry alkuperäisteokseen: " : "View original artwork: ") + artwork.title);
+      }
 
       previousLightboxButton.disabled = galleryArtworks.length < 2;
       nextLightboxButton.disabled = galleryArtworks.length < 2;
