@@ -2999,6 +2999,12 @@ body.lightbox-open {
 .site-newsletter .contact-newsletter-inner .contact-newsletter-copy {
   text-align: center !important;
 }
+
+/* CONTACT PAGE — CENTER NEWSLETTER INTRODUCTION */
+.contact-page-v2 > .contact-newsletter .contact-newsletter-copy {
+  margin: 0 auto 20px !important;
+  text-align: center !important;
+}
 .site-newsletter #mlb2-50218504,
 .site-newsletter #mlb2-50218504 .ml-form-embedWrapper,
 .site-newsletter #mlb2-50218504 .ml-form-embedBody {
