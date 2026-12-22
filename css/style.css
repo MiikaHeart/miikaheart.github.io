@@ -3221,14 +3221,14 @@ body.lightbox-open {
 }
 .site-footer {
   margin-left: var(--side-width);
-  padding: 18px 8vw 28px;
+  padding: 12px 8vw 18px;
   border-top: 1px solid var(--line);
   text-align: center;
 }
 .site-footer a {
   color: var(--muted);
-  font: 400 10px/1.6 var(--sans);
-  letter-spacing: .12em;
+  font: 400 8px/1.5 var(--sans);
+  letter-spacing: .08em;
   text-decoration: none;
   text-transform: uppercase;
 }
@@ -3252,6 +3252,6 @@ body.lightbox-open {
   }
   .site-footer {
     margin: 0;
-    padding: 18px 7% 26px;
+    padding: 12px 7% 18px;
   }
 }
