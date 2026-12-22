@@ -3264,3 +3264,23 @@ body.lightbox-open {
     padding: 12px 7% 18px;
   }
 }
+
+
+/* ORIGINALS PAGE — PURCHASE ENQUIRY */
+.portfolio-page-v2 .originals-enquiry {
+  max-width: 520px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font: 400 13px/1.8 var(--sans);
+}
+
+.portfolio-page-v2 .originals-enquiry a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--mauve);
+  transition: color .2s ease;
+}
+
+.portfolio-page-v2 .originals-enquiry a:hover {
+  color: var(--mauve);
+}
