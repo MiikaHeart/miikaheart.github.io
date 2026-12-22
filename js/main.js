@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
       year: "2025",
-      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
+      price: "180 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
     {
@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
       year: "2026",
-      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
+      price: "180 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
     {
@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
       year: "2026",
-      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
+      price: "180 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
     {
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
       year: "2026",
-      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
+      price: "180 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
     {
@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "14,8 x 21 cm",
       year: "2026",
-      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
+      price: "90 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
     {
@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "21 × 29,7 cm",
       year: "2026",
-      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
+      price: "160 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
                           {
@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "21 x 29,7 cm",
       year: "2022",
-      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
+      price: "120 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
                             
     },
@@ -110,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "21 x 29,7 cm",
       year: "2026",
-      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
+      price: "120 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
   ];
