@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
       year: "2025",
+      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
     {
@@ -21,6 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
       year: "2026",
+      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
     {
@@ -37,6 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
       year: "2026",
+      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
     {
@@ -45,6 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "29,7 × 42 cm",
       year: "2026",
+      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
     {
@@ -61,6 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "14,8 x 21 cm",
       year: "2026",
+      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
     {
@@ -69,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "21 × 29,7 cm",
       year: "2026",
+      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
                           {
@@ -77,6 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "21 x 29,7 cm",
       year: "2022",
+      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
                             
     },
@@ -94,6 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Oil on canvas board",
       dimensions: "40 x 50 cm",
       year: "2025",
+      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
                           {
@@ -102,6 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
       medium: "Watercolor on paper",
       dimensions: "21 x 29,7 cm",
       year: "2026",
+      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
   ];
@@ -180,6 +189,13 @@ document.addEventListener("DOMContentLoaded", () => {
         meta.className = "artwork-meta";
         meta.textContent = details.join(" · ");
         caption.appendChild(meta);
+      }
+
+      if (document.body.dataset.galleryFilter === "available" && artwork.status === "available" && artwork.price) {
+        const price = document.createElement("p");
+        price.className = "artwork-price";
+        price.textContent = artwork.price;
+        caption.appendChild(price);
       }
 
       if (artwork.status === "sold") {
@@ -308,6 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <h2 class="lightbox-title"></h2>
           <p class="lightbox-medium"></p>
           <p class="lightbox-meta"></p>
+          <p class="lightbox-price"></p>
           <p class="lightbox-status"></p>
         </div>
         <button class="lightbox-nav lightbox-next" type="button" aria-label="Next artwork">&#8594;</button>
@@ -319,6 +336,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const lightboxTitle = lightbox.querySelector(".lightbox-title");
     const lightboxMedium = lightbox.querySelector(".lightbox-medium");
     const lightboxMeta = lightbox.querySelector(".lightbox-meta");
+    const lightboxPrice = lightbox.querySelector(".lightbox-price");
     const lightboxStatus = lightbox.querySelector(".lightbox-status");
     const closeLightboxButton = lightbox.querySelector(".lightbox-close");
     const previousLightboxButton = lightbox.querySelector(".lightbox-previous");
@@ -334,6 +352,7 @@ document.addEventListener("DOMContentLoaded", () => {
       lightboxMedium.dataset.medium = artwork.medium || "";
       lightboxMedium.textContent = translateMedium(artwork.medium || "");
       lightboxMeta.textContent = [artwork.dimensions, artwork.year].filter(Boolean).join(" · ");
+      lightboxPrice.textContent = document.body.dataset.galleryFilter === "available" && artwork.status === "available" ? (artwork.price || "") : "";
       lightboxStatus.textContent =
         artwork.status === "sold"
           ? (document.documentElement.lang === "fi" ? "MYYTY" : "SOLD")
