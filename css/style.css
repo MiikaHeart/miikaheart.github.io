@@ -2996,6 +2996,9 @@ body.lightbox-open {
   color: var(--muted);
   font: 400 13px/1.8 var(--sans);
 }
+.site-newsletter .contact-newsletter-inner .contact-newsletter-copy {
+  text-align: center !important;
+}
 .site-newsletter #mlb2-50218504,
 .site-newsletter #mlb2-50218504 .ml-form-embedWrapper,
 .site-newsletter #mlb2-50218504 .ml-form-embedBody {
