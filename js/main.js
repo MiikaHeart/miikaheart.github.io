@@ -389,6 +389,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     gallery.addEventListener("click", event => {
+      // Availability links navigate to the matching painting on the Originals page.
+      if (event.target.closest(".artwork-available-link")) return;
       const figure = event.target.closest(".artwork");
       if (!figure) return;
       const index = Number(figure.dataset.artworkIndex);
