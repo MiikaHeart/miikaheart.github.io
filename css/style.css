@@ -914,6 +914,14 @@ h1 em {
     transition-duration: .01ms !important;
   }
 }
+/* ORIGINALS PAGE — OPTIONAL ARTWORK PRICES */
+.artwork-price {
+  margin: 10px 0 0;
+  color: var(--ink);
+  font: 500 12px/1.5 var(--sans);
+  letter-spacing: .03em;
+}
+
 /* AUTOMATIC ARTWORK INFORMATION */
 
 .artwork-info {
@@ -1607,6 +1615,13 @@ body.lightbox-open {
   margin: 0 0 8px;
   color: var(--muted);
   font: 11px/1.7 var(--sans);
+}
+
+.lightbox-price {
+  margin: 12px 0 0;
+  color: var(--ink);
+  font: 500 13px/1.5 var(--sans);
+  letter-spacing: .02em;
 }
 
 .lightbox-status {
