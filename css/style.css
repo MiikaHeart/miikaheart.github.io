@@ -1427,6 +1427,18 @@ h1 em {
   letter-spacing: .16em;
 }
 
+.portfolio-page-v2 .artwork-available-link {
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.portfolio-page-v2 .artwork-available-link:hover,
+.portfolio-page-v2 .artwork-available-link:focus-visible {
+  color: var(--mauve);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 1100px) {
   .portfolio-page-v2 .artwork-gallery {
     grid-template-columns: repeat(3, minmax(0, 1fr));
