@@ -146,6 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
       figure.className = "artwork";
       figure.dataset.artworkIndex = String(index);
       figure.dataset.status = artwork.status || "not-for-sale";
+      figure.id = "artwork-" + artwork.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
       const image = document.createElement("img");
       image.src = artwork.image;
@@ -202,6 +203,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const status = document.createElement("span");
         status.className = "artwork-status";
         status.textContent = document.documentElement.lang === "fi" ? "MYYTY" : "SOLD";
+        caption.appendChild(status);
+      } else if (artwork.status === "available" && document.body.dataset.galleryFilter !== "available") {
+        const status = document.createElement("a");
+        status.className = "artwork-status artwork-available-link";
+        status.href = "available-works.html#artwork-" + artwork.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        status.textContent = document.documentElement.lang === "fi" ? "SAATAVILLA" : "AVAILABLE";
         caption.appendChild(status);
       }
 
@@ -404,6 +411,15 @@ document.addEventListener("DOMContentLoaded", () => {
     lightbox.querySelector("[data-lightbox-close]").addEventListener("click", closeLightbox);
     previousLightboxButton.addEventListener("click", () => showArtwork(activeArtworkIndex - 1));
     nextLightboxButton.addEventListener("click", () => showArtwork(activeArtworkIndex + 1));
+
+    if (document.body.dataset.galleryFilter === "available" && window.location.hash.startsWith("#artwork-")) {
+      const requestedId = window.location.hash.slice(1);
+      const requestedFigure = gallery.querySelector("#" + CSS.escape(requestedId));
+      if (requestedFigure) {
+        const requestedIndex = Number(requestedFigure.dataset.artworkIndex);
+        window.setTimeout(() => openLightbox(requestedIndex), 150);
+      }
+    }
 
     document.addEventListener("keydown", event => {
       if (!lightbox.classList.contains("is-open")) return;
