@@ -1634,6 +1634,22 @@ body.lightbox-open {
   letter-spacing: .18em;
 }
 
+.artwork-lightbox .lightbox-available-link.is-link {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+
+.artwork-lightbox .lightbox-available-link.is-link:hover,
+.artwork-lightbox .lightbox-available-link.is-link:focus-visible {
+  color: var(--mauve);
+  text-decoration-color: currentColor;
+  outline: none;
+}
+
 .lightbox-close {
   position: absolute;
   top: 14px;
@@ -1827,30 +1843,6 @@ body.lightbox-open {
   pointer-events: none;
 }
 
-.portfolio-page-v2 .artwork-available-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 3;
-  display: inline-block;
-  padding: 7px 10px;
-  background: rgba(247, 245, 242, .94);
-  color: var(--muted);
-  border: 1px solid var(--line);
-  font: 600 8px/1 var(--sans);
-  letter-spacing: .16em;
-  text-decoration: none;
-  cursor: pointer;
-  transition: color .2s ease, border-color .2s ease;
-}
-
-.portfolio-page-v2 .artwork-available-badge:hover,
-.portfolio-page-v2 .artwork-available-badge:focus-visible {
-  color: var(--ink);
-  border-color: var(--mauve);
-  outline: none;
-}
-
 @media (max-width: 760px) {
   .portfolio-page-v2 .artwork-sold-badge {
     top: 8px;
@@ -1859,12 +1851,6 @@ body.lightbox-open {
     font-size: 7px;
   }
 
-  .portfolio-page-v2 .artwork-available-badge {
-    top: 8px;
-    left: 8px;
-    padding: 6px 8px;
-    font-size: 7px;
-  }
 }
 
 
