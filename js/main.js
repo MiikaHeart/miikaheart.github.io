@@ -204,12 +204,6 @@ document.addEventListener("DOMContentLoaded", () => {
         status.className = "artwork-status";
         status.textContent = document.documentElement.lang === "fi" ? "MYYTY" : "SOLD";
         caption.appendChild(status);
-      } else if (artwork.status === "available" && document.body.dataset.galleryFilter !== "available") {
-        const status = document.createElement("a");
-        status.className = "artwork-status artwork-available-link";
-        status.href = "available-works.html#artwork-" + artwork.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-        status.textContent = document.documentElement.lang === "fi" ? "SAATAVILLA" : "AVAILABLE";
-        caption.appendChild(status);
       }
 
       figure.appendChild(image);
@@ -220,6 +214,13 @@ document.addEventListener("DOMContentLoaded", () => {
         soldBadge.textContent = document.documentElement.lang === "fi" ? "MYYTY" : "SOLD";
         soldBadge.setAttribute("aria-label", document.documentElement.lang === "fi" ? "Myyty" : "Sold");
         figure.appendChild(soldBadge);
+      } else if (artwork.status === "available" && document.body.dataset.galleryFilter !== "available") {
+        const availableBadge = document.createElement("a");
+        availableBadge.className = "artwork-available-badge";
+        availableBadge.href = "available-works.html#artwork-" + artwork.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        availableBadge.textContent = document.documentElement.lang === "fi" ? "SAATAVILLA" : "AVAILABLE";
+        availableBadge.setAttribute("aria-label", (document.documentElement.lang === "fi" ? "Saatavilla oleva teos: " : "Available artwork: ") + artwork.title);
+        figure.appendChild(availableBadge);
       }
 
       figure.appendChild(caption);
@@ -416,7 +417,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (document.body.dataset.galleryFilter === "available" && window.location.hash.startsWith("#artwork-")) {
       const requestedId = window.location.hash.slice(1);
-      const requestedFigure = gallery.querySelector("#" + CSS.escape(requestedId));
+      const requestedFigure = Array.from(gallery.querySelectorAll(".artwork")).find(figure => figure.id === requestedId);
       if (requestedFigure) {
         const requestedIndex = Number(requestedFigure.dataset.artworkIndex);
         window.setTimeout(() => openLightbox(requestedIndex), 150);
