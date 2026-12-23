@@ -117,98 +117,105 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       image: "images/charcoal-figure-miika-heart.webp",
       title: "Charcoal Figure",
-      medium: "",
-      dimensions: "",
-      year: "",
-      status: "not-for-sale"
+      medium: "Charcoal on paper",
+      dimensions: "29,7 x 42 cm",
+      year: "2021",
+      price: "120 €",
+      status: "available"
     },
     {
       image: "images/father-miika-heart.webp",
       title: "Father",
-      medium: "",
-      dimensions: "",
-      year: "",
+      medium: "Watercolor on paper",
+      dimensions: "29,7 x 42 cm",
+      year: "2025",
       status: "not-for-sale"
     },
     {
       image: "images/hand-study-in-oils-miika-heart.webp",
       title: "Hand Study in Oils",
-      medium: "",
-      dimensions: "",
-      year: "",
+      medium: "Oil on canvas board",
+      dimensions: "20 x 30 cm",
+      year: "2025",
       status: "not-for-sale"
     },
     {
       image: "images/how-could-this-be-wrong-miika-heart.webp",
       title: "How Could This Be Wrong",
-      medium: "",
-      dimensions: "",
-      year: "",
-      status: "not-for-sale"
+      medium: "Watercolor on paper",
+      dimensions: "21 x 29,7 cm",
+      year: "2019",
+      price: "100 €",
+      status: "available"
     },
     {
       image: "images/hugo-miika-heart.webp",
       title: "Hugo",
-      medium: "",
-      dimensions: "",
-      year: "",
+      medium: "Watercolor on paper",
+      dimensions: "29.7 x 42 cm",
+      year: "2025",
+      price: "120 €",
       status: "not-for-sale"
     },
     {
       image: "images/i-have-no-name-miika-heart.webp",
       title: "I Have No Name",
-      medium: "",
-      dimensions: "",
-      year: "",
-      status: "not-for-sale"
+      medium: "Colored pencils on paper",
+      dimensions: "21 x 29,7 cm",
+      year: "2025",
+      price: "100 €",
+      status: "available"
     },
     {
       image: "images/melancholia-miika-heart.webp",
       title: "Melancholia",
-      medium: "",
-      dimensions: "",
-      year: "",
-      status: "not-for-sale"
+      medium: "Watercolor on paper",
+      dimensions: "29,7 x 42 cm",
+      year: "2025",
+      price: "180 €",
+      status: "available"
     },
     {
       image: "images/nodame-cantabile-miika-heart.webp",
       title: "Nodame Cantabile",
-      medium: "",
-      dimensions: "",
-      year: "",
+      medium: "Watercolor on paper",
+      dimensions: "29,7 x 42 cm",
+      year: "2026",
       status: "not-for-sale"
     },
     {
       image: "images/perseverance-miika-heart.webp",
       title: "Perseverance",
-      medium: "",
-      dimensions: "",
-      year: "",
-      status: "not-for-sale"
+      medium: "Watercolor on paper",
+      dimensions: "29,7 x 42 cm",
+      year: "2025",
+      price: "140 €",
+      status: "available"
     },
     {
       image: "images/summer-dress-miika-heart.webp",
       title: "Summer Dress",
-      medium: "",
-      dimensions: "",
-      year: "",
+      medium: "Watercolor on paper",
+      dimensions: "29,7 x 42 cm",
+      year: "2024",
       status: "not-for-sale"
     },
     {
       image: "images/the-veil-miika-heart.webp",
       title: "The Veil",
-      medium: "",
-      dimensions: "",
-      year: "",
-      status: "not-for-sale"
+      medium: "Charcoal on paper",
+      dimensions: "42 × 59.4 cm",
+      year: "2019",
+      price: "180 €",
+      status: "available"
     },
     {
       image: "images/forgotten-miika-heart.webp",
       title: "Forgotten",
-      medium: "",
-      dimensions: "",
-      year: "",
-      status: "not-for-sale"
+      medium: "Watercolor on paper",
+      dimensions: "29,7 x 42 cm",
+      year: "2025",
+      status: "sold"
     }
   ];
 
