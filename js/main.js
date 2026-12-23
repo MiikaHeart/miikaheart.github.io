@@ -113,6 +113,63 @@ document.addEventListener("DOMContentLoaded", () => {
       price: "120 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
       status: "available"
     },
+
+    {
+      image: "images/fading-miika-heart.webp",
+      title: "Fading",
+      medium: "",
+      dimensions: "",
+      year: "",
+      status: "not-for-sale"
+    },
+    {
+      image: "images/forgotten-miika-heart.webp",
+      title: "Forgotten",
+      medium: "",
+      dimensions: "",
+      year: "",
+      status: "not-for-sale"
+    },
+    {
+      image: "images/solace-miika-heart.webp",
+      title: "Solace",
+      medium: "",
+      dimensions: "",
+      year: "",
+      status: "not-for-sale"
+    },
+    {
+      image: "images/watercolor-figure-2-miika-heart.webp",
+      title: "Watercolor Figure 2",
+      medium: "",
+      dimensions: "",
+      year: "",
+      status: "not-for-sale"
+    },
+    {
+      image: "images/watercolor-figure-miika-heart.webp",
+      title: "Watercolor Figure",
+      medium: "",
+      dimensions: "",
+      year: "",
+      status: "not-for-sale"
+    },
+    {
+      image: "images/watercolor-study-miika-heart.webp",
+      title: "Watercolor Study",
+      medium: "",
+      dimensions: "",
+      year: "",
+      status: "not-for-sale"
+    },
+    {
+      image: "images/we're-here-miika-heart.webp",
+      title: "We're Here",
+      medium: "",
+      dimensions: "",
+      year: "",
+      status: "not-for-sale"
+    },
   ];
 
 
