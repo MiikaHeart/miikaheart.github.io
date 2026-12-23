@@ -8,215 +8,214 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const artworks = [
     {
-      image: "images/can't-go-back.-miika-heart.webp",
-      title: "Can't Go Back",
-      medium: "Watercolor on paper",
-      dimensions: "29,7 × 42 cm",
-      year: "2025",
-      price: "180 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
-      status: "available"
-    },
+          image: "images/new-future-miika-heart.webp",
+          title: "New Future",
+          medium: "Watercolor on paper",
+          dimensions: "29,7 × 42 cm",
+          year: "2026",
+          price: "180 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
+          status: "available"
+        },
     {
-      image: "images/bond-miika-heart.webp",
-      title: "Bond",
-      medium: "Watercolor on paper",
-      dimensions: "29,7 × 42 cm",
-      year: "2026",
-      price: "180 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
-      status: "available"
-    },
+          image: "images/the-veil-miika-heart.webp",
+          title: "The Veil",
+          medium: "Charcoal on paper",
+          dimensions: "42 × 59.4 cm",
+          year: "2019",
+          price: "180 €",
+          status: "available"
+        },
     {
-      image: "images/mother-miika-heart.webp",
-      title: "Mother",
-      medium: "Watercolor on paper",
-      dimensions: "29,7 × 42 cm",
-      year: "2025",
-      status: "sold"
-    },
+          image: "images/bond-miika-heart.webp",
+          title: "Bond",
+          medium: "Watercolor on paper",
+          dimensions: "29,7 × 42 cm",
+          year: "2026",
+          price: "180 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
+          status: "available"
+        },
     {
-      image: "images/new-future-miika-heart.webp",
-      title: "New Future",
-      medium: "Watercolor on paper",
-      dimensions: "29,7 × 42 cm",
-      year: "2026",
-      price: "180 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
-      status: "available"
-    },
+          image: "images/charcoal-figure-miika-heart.webp",
+          title: "Charcoal Figure",
+          medium: "Charcoal on paper",
+          dimensions: "29,7 x 42 cm",
+          year: "2021",
+          price: "120 €",
+          status: "available"
+        },
     {
-      image: "images/That's-how-the-light-gets-in-miika-heart.webp",
-      title: "That's How the Light Gets In",
-      medium: "Watercolor on paper",
-      dimensions: "29,7 × 42 cm",
-      year: "2026",
-      price: "180 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
-      status: "available"
-    },
+          image: "images/melancholia-miika-heart.webp",
+          title: "Melancholia",
+          medium: "Watercolor on paper",
+          dimensions: "29,7 x 42 cm",
+          year: "2025",
+          price: "180 €",
+          status: "available"
+        },
     {
-      image: "images/the-weight-of-it-all-miika-heart.webp",
-      title: "The Weight of It All",
-      medium: "Watercolor on paper",
-      dimensions: "24 × 32 cm",
-      year: "2019",
-      status: "sold"
-    },
+          image: "images/mother-miika-heart.webp",
+          title: "Mother",
+          medium: "Watercolor on paper",
+          dimensions: "29,7 × 42 cm",
+          year: "2025",
+          status: "sold"
+        },
     {
-      image: "images/red-wolf-miika-heart.webp",
-      title: "Red wolf",
-      medium: "Watercolor on paper",
-      dimensions: "14,8 x 21 cm",
-      year: "2026",
-      price: "90 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
-      status: "available"
-    },
+          image: "images/how-could-this-be-wrong-miika-heart.webp",
+          title: "How Could This Be Wrong",
+          medium: "Watercolor on paper",
+          dimensions: "21 x 29,7 cm",
+          year: "2019",
+          price: "100 €",
+          status: "available"
+        },
     {
-      image: "images/in-memoriam-miika-heart.webp",
-      title: "In memoriam",
-      medium: "Watercolor on paper",
-      dimensions: "21 × 29,7 cm",
-      year: "2026",
-      price: "160 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
-      status: "available"
-    },
-                          {
-      image: "images/listen-to-the-hummingbird-miika-heart.webp",
-      title: "Listen to the hummingbird",
-      medium: "Watercolor on paper",
-      dimensions: "21 x 29,7 cm",
-      year: "2022",
-      price: "120 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
-      status: "available"
-                            
-    },
-                          {
-      image: "images/self-portrait-miika-heart.webp",
-      title: "Self-portrait",
-      medium: "Oil on canvas board",
-      dimensions: "24 x 30 cm",
-      year: "2025",
-      status: "not-for-sale"
-    },
-                          {
-      image: "images/moment-in-time-miika-heart.webp",
-      title: "Moment in time",
-      medium: "Oil on canvas board",
-      dimensions: "40 x 50 cm",
-      year: "2025",
-      price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
-      status: "available"
-    },
-                          {
-      image: "images/held-you-for-a-little-while-miika-heart.webp",
-      title: "Held you for a little while",
-      medium: "Watercolor on paper",
-      dimensions: "21 x 29,7 cm",
-      year: "2026",
-      price: "120 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
-      status: "available"
-    },
-
+          image: "images/moment-in-time-miika-heart.webp",
+          title: "Moment in time",
+          medium: "Oil on canvas board",
+          dimensions: "40 x 50 cm",
+          year: "2025",
+          price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
+          status: "available"
+        },
     {
-      image: "images/charcoal-figure-miika-heart.webp",
-      title: "Charcoal Figure",
-      medium: "Charcoal on paper",
-      dimensions: "29,7 x 42 cm",
-      year: "2021",
-      price: "120 €",
-      status: "available"
-    },
+          image: "images/That's-how-the-light-gets-in-miika-heart.webp",
+          title: "That's How the Light Gets In",
+          medium: "Watercolor on paper",
+          dimensions: "29,7 × 42 cm",
+          year: "2026",
+          price: "180 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
+          status: "available"
+        },
     {
-      image: "images/father-miika-heart.webp",
-      title: "Father",
-      medium: "Watercolor on paper",
-      dimensions: "29,7 x 42 cm",
-      year: "2025",
-      status: "not-for-sale"
-    },
+          image: "images/i-have-no-name-miika-heart.webp",
+          title: "I Have No Name",
+          medium: "Colored pencils on paper",
+          dimensions: "21 x 29,7 cm",
+          year: "2025",
+          price: "100 €",
+          status: "available"
+        },
     {
-      image: "images/hand-study-in-oils-miika-heart.webp",
-      title: "Hand Study in Oils",
-      medium: "Oil on canvas board",
-      dimensions: "20 x 30 cm",
-      year: "2025",
-      status: "not-for-sale"
-    },
+          image: "images/red-wolf-miika-heart.webp",
+          title: "Red wolf",
+          medium: "Watercolor on paper",
+          dimensions: "14,8 x 21 cm",
+          year: "2026",
+          price: "90 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
+          status: "available"
+        },
     {
-      image: "images/how-could-this-be-wrong-miika-heart.webp",
-      title: "How Could This Be Wrong",
-      medium: "Watercolor on paper",
-      dimensions: "21 x 29,7 cm",
-      year: "2019",
-      price: "100 €",
-      status: "available"
-    },
+          image: "images/self-portrait-miika-heart.webp",
+          title: "Self-portrait",
+          medium: "Oil on canvas board",
+          dimensions: "24 x 30 cm",
+          year: "2025",
+          status: "not-for-sale"
+        },
     {
-      image: "images/hugo-miika-heart.webp",
-      title: "Hugo",
-      medium: "Watercolor on paper",
-      dimensions: "29.7 x 42 cm",
-      year: "2025",
-      price: "120 €",
-      status: "not-for-sale"
-    },
+          image: "images/perseverance-miika-heart.webp",
+          title: "Perseverance",
+          medium: "Watercolor on paper",
+          dimensions: "29,7 x 42 cm",
+          year: "2025",
+          price: "140 €",
+          status: "available"
+        },
     {
-      image: "images/i-have-no-name-miika-heart.webp",
-      title: "I Have No Name",
-      medium: "Colored pencils on paper",
-      dimensions: "21 x 29,7 cm",
-      year: "2025",
-      price: "100 €",
-      status: "available"
-    },
+          image: "images/father-miika-heart.webp",
+          title: "Father",
+          medium: "Watercolor on paper",
+          dimensions: "29,7 x 42 cm",
+          year: "2025",
+          status: "not-for-sale"
+        },
     {
-      image: "images/melancholia-miika-heart.webp",
-      title: "Melancholia",
-      medium: "Watercolor on paper",
-      dimensions: "29,7 x 42 cm",
-      year: "2025",
-      price: "180 €",
-      status: "available"
-    },
+          image: "images/in-memoriam-miika-heart.webp",
+          title: "In memoriam",
+          medium: "Watercolor on paper",
+          dimensions: "21 × 29,7 cm",
+          year: "2026",
+          price: "160 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
+          status: "available"
+        },
     {
-      image: "images/nodame-cantabile-miika-heart.webp",
-      title: "Nodame Cantabile",
-      medium: "Watercolor on paper",
-      dimensions: "29,7 x 42 cm",
-      year: "2026",
-      status: "not-for-sale"
-    },
+          image: "images/hand-study-in-oils-miika-heart.webp",
+          title: "Hand Study in Oils",
+          medium: "Oil on canvas board",
+          dimensions: "20 x 30 cm",
+          year: "2025",
+          status: "not-for-sale"
+        },
     {
-      image: "images/perseverance-miika-heart.webp",
-      title: "Perseverance",
-      medium: "Watercolor on paper",
-      dimensions: "29,7 x 42 cm",
-      year: "2025",
-      price: "140 €",
-      status: "available"
-    },
+          image: "images/can't-go-back.-miika-heart.webp",
+          title: "Can't Go Back",
+          medium: "Watercolor on paper",
+          dimensions: "29,7 × 42 cm",
+          year: "2025",
+          price: "180 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
+          status: "available"
+        },
     {
-      image: "images/summer-dress-miika-heart.webp",
-      title: "Summer Dress",
-      medium: "Watercolor on paper",
-      dimensions: "29,7 x 42 cm",
-      year: "2024",
-      status: "not-for-sale"
-    },
+          image: "images/the-weight-of-it-all-miika-heart.webp",
+          title: "The Weight of It All",
+          medium: "Watercolor on paper",
+          dimensions: "24 × 32 cm",
+          year: "2019",
+          status: "sold"
+        },
     {
-      image: "images/the-veil-miika-heart.webp",
-      title: "The Veil",
-      medium: "Charcoal on paper",
-      dimensions: "42 × 59.4 cm",
-      year: "2019",
-      price: "180 €",
-      status: "available"
-    },
+          image: "images/summer-dress-miika-heart.webp",
+          title: "Summer Dress",
+          medium: "Watercolor on paper",
+          dimensions: "29,7 x 42 cm",
+          year: "2024",
+          status: "not-for-sale"
+        },
     {
-      image: "images/forgotten-miika-heart.webp",
-      title: "Forgotten",
-      medium: "Watercolor on paper",
-      dimensions: "29,7 x 42 cm",
-      year: "2025",
-      status: "sold"
-    }
+          image: "images/listen-to-the-hummingbird-miika-heart.webp",
+          title: "Listen to the hummingbird",
+          medium: "Watercolor on paper",
+          dimensions: "21 x 29,7 cm",
+          year: "2022",
+          price: "120 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
+          status: "available"
+                                
+        },
+    {
+          image: "images/hugo-miika-heart.webp",
+          title: "Hugo",
+          medium: "Watercolor on paper",
+          dimensions: "29.7 x 42 cm",
+          year: "2025",
+          price: "120 €",
+          status: "not-for-sale"
+        },
+    {
+          image: "images/held-you-for-a-little-while-miika-heart.webp",
+          title: "Held you for a little while",
+          medium: "Watercolor on paper",
+          dimensions: "21 x 29,7 cm",
+          year: "2026",
+          price: "120 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
+          status: "available"
+        },
+    {
+          image: "images/nodame-cantabile-miika-heart.webp",
+          title: "Nodame Cantabile",
+          medium: "Watercolor on paper",
+          dimensions: "29,7 x 42 cm",
+          year: "2026",
+          status: "not-for-sale"
+        },
+    {
+          image: "images/forgotten-miika-heart.webp",
+          title: "Forgotten",
+          medium: "Watercolor on paper",
+          dimensions: "29,7 x 42 cm",
+          year: "2025",
+          status: "sold"
+        }
   ];
 
 
