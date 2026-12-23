@@ -225,7 +225,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const translations = {
       "Watercolor on paper": "Vesiväri paperille",
-      "Oil on canvas board": "Öljyväri kangaspahville"
+      "Oil on canvas board": "Öljyväri kangaspahville",
+      "Charcoal on paper": "Hiili paperille",
+      "Colored pencils on paper": "Värikynä paperille"
     };
 
     return translations[medium] || medium;
