@@ -219,50 +219,36 @@ document.addEventListener("DOMContentLoaded", () => {
     {
           image: "images/fading-miika-heart.webp",
           title: "Fading",
-          medium: "",
-          dimensions: "",
-          year: "",
+          medium: "Oil on canvas board",
+          dimensions: "30 x 40 cm",
+          year: "2025",
           status: "not-for-sale"
         },
     {
           image: "images/solace-miika-heart.webp",
           title: "Solace",
-          medium: "",
-          dimensions: "",
-          year: "",
-          status: "not-for-sale"
-        },
-    {
-          image: "images/watercolor-figure-2-miika-heart.webp",
-          title: "Watercolor Figure 2",
-          medium: "",
-          dimensions: "",
-          year: "",
-          status: "not-for-sale"
-        },
-    {
-          image: "images/watercolor-figure-miika-heart.webp",
-          title: "Watercolor Figure",
-          medium: "",
-          dimensions: "",
-          year: "",
-          status: "not-for-sale"
+          medium: "Watercolor on paper",
+          dimensions: "21 x 29,7 cm",
+          year: "2024",
+          status: "sold"
         },
     {
           image: "images/watercolor-study-miika-heart.webp",
           title: "Watercolor Study",
-          medium: "",
-          dimensions: "",
-          year: "",
-          status: "not-for-sale"
+          medium: "Watercolor on paper",
+          dimensions: "14,8 x 21 cm",
+          year: "2026",
+          price: "80 €",
+          status: "available"
         },
     {
           image: "images/we're-here-miika-heart.webp",
           title: "We're Here",
-          medium: "",
-          dimensions: "",
-          year: "",
-          status: "not-for-sale"
+          medium: "Watercolor on paper",
+          dimensions: "29,7 x 42 cm",
+          year: "2025",
+          price: "140 €",
+          status: "available"
         }
   ];
 
