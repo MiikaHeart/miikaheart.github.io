@@ -215,6 +215,54 @@ document.addEventListener("DOMContentLoaded", () => {
           dimensions: "29,7 x 42 cm",
           year: "2025",
           status: "sold"
+        },
+    {
+          image: "images/fading-miika-heart.webp",
+          title: "Fading",
+          medium: "",
+          dimensions: "",
+          year: "",
+          status: "not-for-sale"
+        },
+    {
+          image: "images/solace-miika-heart.webp",
+          title: "Solace",
+          medium: "",
+          dimensions: "",
+          year: "",
+          status: "not-for-sale"
+        },
+    {
+          image: "images/watercolor-figure-2-miika-heart.webp",
+          title: "Watercolor Figure 2",
+          medium: "",
+          dimensions: "",
+          year: "",
+          status: "not-for-sale"
+        },
+    {
+          image: "images/watercolor-figure-miika-heart.webp",
+          title: "Watercolor Figure",
+          medium: "",
+          dimensions: "",
+          year: "",
+          status: "not-for-sale"
+        },
+    {
+          image: "images/watercolor-study-miika-heart.webp",
+          title: "Watercolor Study",
+          medium: "",
+          dimensions: "",
+          year: "",
+          status: "not-for-sale"
+        },
+    {
+          image: "images/we're-here-miika-heart.webp",
+          title: "We're Here",
+          medium: "",
+          dimensions: "",
+          year: "",
+          status: "not-for-sale"
         }
   ];
 
