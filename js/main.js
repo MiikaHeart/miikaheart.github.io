@@ -250,6 +250,38 @@ document.addEventListener("DOMContentLoaded", () => {
           price: "140 €",
           status: "available"
         }
+    {
+          image: "images/desolate-miika-heart.webp",
+          title: "Desolate",
+          medium: "",
+          dimensions: "",
+          year: "",
+          status: "not-for-sale"
+        },
+    {
+          image: "images/hidden-miika-heart.webp",
+          title: "Hidden",
+          medium: "",
+          dimensions: "",
+          year: "",
+          status: "not-for-sale"
+        },
+    {
+          image: "images/i-am-miika-heart.webp",
+          title: "I Am",
+          medium: "",
+          dimensions: "",
+          year: "",
+          status: "not-for-sale"
+        },
+    {
+          image: "images/what-transcends-dimensions-of-time-and-space-miika-heart.webp",
+          title: "What Transcends Dimensions of Time and Space",
+          medium: "",
+          dimensions: "",
+          year: "",
+          status: "not-for-sale"
+        }
   ];
 
 
