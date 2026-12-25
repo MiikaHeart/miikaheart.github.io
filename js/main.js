@@ -249,7 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
           year: "2025",
           price: "140 €",
           status: "available"
-        }
+        },
     {
           image: "images/desolate-miika-heart.webp",
           title: "Desolate",
