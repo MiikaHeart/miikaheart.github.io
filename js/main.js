@@ -253,34 +253,37 @@ document.addEventListener("DOMContentLoaded", () => {
     {
           image: "images/desolate-miika-heart.webp",
           title: "Desolate",
-          medium: "",
-          dimensions: "",
-          year: "",
-          status: "not-for-sale"
+          medium: "Watercolor on paper",
+          dimensions: "21 x 29,7 cm",
+          year: "2025",
+          price: "100 €",
+          status: "available"
         },
     {
           image: "images/hidden-miika-heart.webp",
           title: "Hidden",
-          medium: "",
-          dimensions: "",
-          year: "",
-          status: "not-for-sale"
+          medium: "Watercolor on paper",
+          dimensions: "21 x 29,7 cm",
+          year: "2020",
+          price: "160 €",
+          status: "available"
         },
     {
           image: "images/i-am-miika-heart.webp",
           title: "I Am",
-          medium: "",
-          dimensions: "",
-          year: "",
-          status: "not-for-sale"
+          medium: "Watercolor on paper",
+          dimensions: "29,7 x 42 cm",
+          year: "2021",
+          price: "160 €",
+          status: "available"
         },
     {
           image: "images/what-transcends-dimensions-of-time-and-space-miika-heart.webp",
           title: "What Transcends Dimensions of Time and Space",
-          medium: "",
-          dimensions: "",
-          year: "",
-          status: "not-for-sale"
+          medium: "Watercolor on paper",
+          dimensions: "29,7 x 42 cm",
+          year: "2025",
+          status: "sold"
         }
   ];
 
