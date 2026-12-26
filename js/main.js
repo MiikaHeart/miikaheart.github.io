@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
           image: "images/how-could-this-be-wrong-miika-heart.webp",
           title: "How Could This Be Wrong",
           medium: "Watercolor on paper",
-          dimensions: "29,7 x 21 cm",
+          dimensions: "21 x 29,7 cm",
           year: "2019",
           price: "100 €",
           status: "available"
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
           image: "images/moment-in-time-miika-heart.webp",
           title: "Moment in time",
           medium: "Oil on canvas board",
-          dimensions: "40 x 50 cm",
+          dimensions: "50 x 40 cm",
           year: "2025",
           price: "", // Add a price here, e.g. "150 €". Leave blank to hide it.
           status: "available"
@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
           image: "images/in-memoriam-miika-heart.webp",
           title: "In memoriam",
           medium: "Watercolor on paper",
-          dimensions: "29,7 × 21 cm",
+          dimensions: "21 × 29,7 cm",
           year: "2026",
           price: "160 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
           status: "available"
@@ -176,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
           image: "images/listen-to-the-hummingbird-miika-heart.webp",
           title: "Listen to the hummingbird",
           medium: "Watercolor on paper",
-          dimensions: "29,7 x 21 cm",
+          dimensions: "21 x 29,7 cm",
           year: "2022",
           price: "120 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
           status: "available"
@@ -195,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
           image: "images/held-you-for-a-little-while-miika-heart.webp",
           title: "Held you for a little while",
           medium: "Watercolor on paper",
-          dimensions: "29,7 x 21 cm",
+          dimensions: "21 x 29,7 cm",
           year: "2026",
           price: "120 €", // Add a price here, e.g. "150 €". Leave blank to hide it.
           status: "available"
@@ -228,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
           image: "images/solace-miika-heart.webp",
           title: "Solace",
           medium: "Watercolor on paper",
-          dimensions: "29,7 x 21 cm",
+          dimensions: "21 x 29,7 cm",
           year: "2024",
           status: "sold"
         },
@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
           image: "images/desolate-miika-heart.webp",
           title: "Desolate",
           medium: "Watercolor on paper",
-          dimensions: "29,7 x 21 cm",
+          dimensions: "21 x 29,7 cm",
           year: "2025",
           price: "100 €",
           status: "available"
