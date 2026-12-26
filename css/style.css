@@ -3034,6 +3034,24 @@ body.lightbox-open {
   text-align: center !important;
 }
 
+/* SHOP LINK BELOW THE SHARED NEWSLETTER FORM */
+.site-newsletter .newsletter-shop-note {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font: 400 13px/1.7 var(--sans);
+  text-align: center;
+}
+.site-newsletter .newsletter-shop-note a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--mauve);
+  text-underline-offset: 3px;
+  transition: color .2s ease;
+}
+.site-newsletter .newsletter-shop-note a:hover {
+  color: var(--mauve);
+}
+
 /* CONTACT PAGE — CENTER NEWSLETTER INTRODUCTION */
 .contact-page-v2 > .contact-newsletter .contact-newsletter-copy {
   margin: 0 auto 20px !important;
