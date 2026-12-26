@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
       image: "images/in-memoriam-miika-heart.webp",
       title: "In memoriam",
       medium: "Watercolor on paper",
-      dimensions: "21 × 29,7 cm",
+      dimensions: "29,7 × 21 cm",
       year: "2026",
       status: "available"
     },
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
       image: "images/listen-to-the-hummingbird-miika-heart.webp",
       title: "Listen to the hummingbird",
       medium: "Watercolor on paper",
-      dimensions: "21 x 29,7 cm",
+      dimensions: "29,7 x 21 cm",
       year: "2022",
       status: "available"
                             
@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
       image: "images/held-you-for-a-little-while-miika-heart.webp",
       title: "Held you for a little while",
       medium: "Watercolor on paper",
-      dimensions: "21 x 29,7 cm",
+      dimensions: "29,7 x 21 cm",
       year: "2026",
       status: "available"
     },
